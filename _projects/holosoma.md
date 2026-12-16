@@ -6,4 +6,7 @@ img: https://site-images.escontrela.me/holosoma.gif
 redirect: https://github.com/amazon-far/holosoma
 importance: 1
 category: work
+sitemap: false
 ---
+
+Redirecting to [Holosoma on GitHub](https://github.com/amazon-far/holosoma)...

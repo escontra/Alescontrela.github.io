@@ -281,7 +281,28 @@ function updateCarousel(datasetId) {
   const slides = document.querySelectorAll(`#${datasetId}-carousel .carousel-slide`);
   
   slides.forEach((slide, index) => {
-    slide.classList.toggle('active', index === carousel.currentSlide);
+    const isActive = index === carousel.currentSlide;
+    slide.classList.toggle('active', isActive);
+    slide.querySelectorAll('video').forEach((video) => {
+      if (isActive) {
+        let needsLoad = false;
+        video.querySelectorAll('source[data-src]').forEach((source) => {
+          if (!source.getAttribute('src')) {
+            source.setAttribute('src', source.getAttribute('data-src'));
+            needsLoad = true;
+          }
+        });
+        if (needsLoad) {
+          video.load();
+        }
+        if (video.classList.contains('operation-video')) {
+          video.playbackRate = 0.0625;
+        }
+        video.play().catch(() => {});
+      } else if (!video.paused) {
+        video.pause();
+      }
+    });
   });
   
   document.getElementById(`${datasetId}-counter`).textContent = 
@@ -385,48 +406,33 @@ Below we demonstrate some of the interactive operations made possible by using N
           <div class="operations-grid">
             <div class="operation-cell">
               <label>Geometry XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/geometry_xz/boxes/1_2.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/geometry_xz/boxes/1_2.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Rotation X</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/rotation_x/boxes/1_2.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/rotation_x/boxes/1_2.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Scaling</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/scaling/boxes/1_2.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/scaling/boxes/1_2.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XY</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/translation_xy/boxes/1_2.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/translation_xy/boxes/1_2.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/translation_xz/boxes/1_2.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/translation_xz/boxes/1_2.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
           </div>
         </div>
@@ -453,48 +459,33 @@ Below we demonstrate some of the interactive operations made possible by using N
           <div class="operations-grid">
             <div class="operation-cell">
               <label>Geometry XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/geometry_xz/boxes/1_7.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/geometry_xz/boxes/1_7.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Rotation X</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/rotation_x/boxes/1_7.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/rotation_x/boxes/1_7.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Scaling</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/scaling/boxes/1_7.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/scaling/boxes/1_7.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XY</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/translation_xy/boxes/1_7.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/translation_xy/boxes/1_7.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/translation_xz/boxes/1_7.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/translation_xz/boxes/1_7.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
           </div>
         </div>
@@ -521,39 +512,27 @@ Below we demonstrate some of the interactive operations made possible by using N
           <div class="operations-grid">
             <div class="operation-cell">
               <label>Rotation X</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/rotation_x/boxes/2_0.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/rotation_x/boxes/2_0.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Scaling</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/scaling/boxes/2_0.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/scaling/boxes/2_0.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XY</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/translation_xy/boxes/2_0.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/translation_xy/boxes/2_0.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/translation_xz/boxes/2_0.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/translation_xz/boxes/2_0.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
           </div>
         </div>
@@ -580,39 +559,27 @@ Below we demonstrate some of the interactive operations made possible by using N
           <div class="operations-grid">
             <div class="operation-cell">
               <label>Rotation X</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/rotation_x/boxes/2_4.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/rotation_x/boxes/2_4.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Scaling</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/scaling/boxes/2_4.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/scaling/boxes/2_4.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XY</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/translation_xy/boxes/2_4.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/translation_xy/boxes/2_4.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/translation_xz/boxes/2_4.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/translation_xz/boxes/2_4.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
           </div>
         </div>
@@ -639,39 +606,27 @@ Below we demonstrate some of the interactive operations made possible by using N
           <div class="operations-grid">
             <div class="operation-cell">
               <label>Rotation X</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/rotation_x/boxes/2_6.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/rotation_x/boxes/2_6.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Scaling</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/scaling/boxes/2_6.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/scaling/boxes/2_6.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XY</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/translation_xy/boxes/2_6.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/translation_xy/boxes/2_6.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/translation_xz/boxes/2_6.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/translation_xz/boxes/2_6.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
           </div>
         </div>
@@ -694,30 +649,21 @@ Below we demonstrate some of the interactive operations made possible by using N
           <div class="operations-grid">
             <div class="operation-cell">
               <label>Rotation X</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/rotation_x/boxes/3_0.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/rotation_x/boxes/3_0.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Scaling</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/scaling/boxes/3_0.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/scaling/boxes/3_0.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/translation_xz/boxes/3_0.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/translation_xz/boxes/3_0.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
           </div>
         </div>
@@ -740,30 +686,21 @@ Below we demonstrate some of the interactive operations made possible by using N
           <div class="operations-grid">
             <div class="operation-cell">
               <label>Rotation X</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/rotation_x/boxes/3_6.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/rotation_x/boxes/3_6.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Scaling</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/scaling/boxes/3_6.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/scaling/boxes/3_6.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/translation_xz/boxes/3_6.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/translation_xz/boxes/3_6.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
           </div>
         </div>
@@ -786,30 +723,21 @@ Below we demonstrate some of the interactive operations made possible by using N
           <div class="operations-grid">
             <div class="operation-cell">
               <label>Rotation X</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/rotation_x/boxes/3_7.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/rotation_x/boxes/3_7.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Scaling</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/scaling/boxes/3_7.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/scaling/boxes/3_7.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/translation_xz/boxes/3_7.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/translation_xz/boxes/3_7.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
           </div>
         </div>
@@ -836,30 +764,21 @@ Below we demonstrate some of the interactive operations made possible by using N
           <div class="operations-grid">
             <div class="operation-cell">
               <label>Rotation X</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/rotation_x/boxes/4_5.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/rotation_x/boxes/4_5.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Scaling</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/scaling/boxes/4_5.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/scaling/boxes/4_5.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation YZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/translation_yz/boxes/4_5.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/translation_yz/boxes/4_5.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
           </div>
         </div>
@@ -886,30 +805,21 @@ Below we demonstrate some of the interactive operations made possible by using N
           <div class="operations-grid">
             <div class="operation-cell">
               <label>Rotation X</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/rotation_x/boxes/4_6.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/rotation_x/boxes/4_6.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Scaling</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/scaling/boxes/4_6.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/scaling/boxes/4_6.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation YZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/translation_yz/boxes/4_6.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/objectron/translation_yz/boxes/4_6.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
           </div>
         </div>
@@ -952,66 +862,45 @@ Below we demonstrate some of the interactive operations made possible by using N
           <div class="operations-grid">
             <div class="operation-cell">
               <label>Geometry XY</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/geometry_xy/boxes/1_5.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/geometry_xy/boxes/1_5.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Geometry XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/geometry_xz/boxes/1_5.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/geometry_xz/boxes/1_5.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Rotation Y</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/rotation_y/boxes/1_5.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/rotation_y/boxes/1_5.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Scaling</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/scaling/boxes/1_5.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/scaling/boxes/1_5.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XY</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_xy/boxes/1_5.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_xy/boxes/1_5.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_xz/boxes/1_5.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_xz/boxes/1_5.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation YZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_yz/boxes/1_5.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_yz/boxes/1_5.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
           </div>
         </div>
@@ -1038,66 +927,45 @@ Below we demonstrate some of the interactive operations made possible by using N
           <div class="operations-grid">
             <div class="operation-cell">
               <label>Geometry Rotate</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/geometry_rotate/boxes/2_2.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/geometry_rotate/boxes/2_2.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Geometry XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/geometry_xz/boxes/2_2.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/geometry_xz/boxes/2_2.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Rotation</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/rotation/boxes/2_2.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/rotation/boxes/2_2.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Scaling</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/scaling/boxes/2_2.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/scaling/boxes/2_2.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XY</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_xy/boxes/2_2.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_xy/boxes/2_2.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_xz/boxes/2_2.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_xz/boxes/2_2.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation YZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_yz/boxes/2_2.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_yz/boxes/2_2.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
           </div>
         </div>
@@ -1124,66 +992,45 @@ Below we demonstrate some of the interactive operations made possible by using N
           <div class="operations-grid">
             <div class="operation-cell">
               <label>Geometry Rotate</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/geometry_rotate/boxes/2_4.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/geometry_rotate/boxes/2_4.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Geometry XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/geometry_xz/boxes/2_4.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/geometry_xz/boxes/2_4.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Rotation</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/rotation/boxes/2_4.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/rotation/boxes/2_4.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Scaling</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/scaling/boxes/2_4.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/scaling/boxes/2_4.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XY</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_xy/boxes/2_4.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_xy/boxes/2_4.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_xz/boxes/2_4.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_xz/boxes/2_4.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation YZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_yz/boxes/2_4.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_yz/boxes/2_4.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
           </div>
         </div>
@@ -1210,66 +1057,45 @@ Below we demonstrate some of the interactive operations made possible by using N
           <div class="operations-grid">
             <div class="operation-cell">
               <label>Geometry Rotate</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/geometry_rotate/boxes/2_5.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/geometry_rotate/boxes/2_5.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Geometry XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/geometry_xz/boxes/2_5.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/geometry_xz/boxes/2_5.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Rotation</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/rotation/boxes/2_5.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/rotation/boxes/2_5.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Scaling</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/scaling/boxes/2_5.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/scaling/boxes/2_5.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XY</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_xy/boxes/2_5.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_xy/boxes/2_5.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_xz/boxes/2_5.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_xz/boxes/2_5.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation YZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_yz/boxes/2_5.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_yz/boxes/2_5.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
           </div>
         </div>
@@ -1292,57 +1118,39 @@ Below we demonstrate some of the interactive operations made possible by using N
           <div class="operations-grid">
             <div class="operation-cell">
               <label>Geometry XY</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/geometry_xy/boxes/3_1.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/geometry_xy/boxes/3_1.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Geometry XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/geometry_xz/boxes/3_1.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/geometry_xz/boxes/3_1.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Rotation Y</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/rotation_y/boxes/3_1.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/rotation_y/boxes/3_1.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Scaling</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/scaling/boxes/3_1.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/scaling/boxes/3_1.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XY</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_xy/boxes/3_1.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_xy/boxes/3_1.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_xz/boxes/3_1.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_xz/boxes/3_1.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
           </div>
         </div>
@@ -1365,57 +1173,39 @@ Below we demonstrate some of the interactive operations made possible by using N
           <div class="operations-grid">
             <div class="operation-cell">
               <label>Geometry XY</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/geometry_xy/boxes/3_3.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/geometry_xy/boxes/3_3.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Geometry XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/geometry_xz/boxes/3_3.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/geometry_xz/boxes/3_3.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Rotation Y</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/rotation_y/boxes/3_3.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/rotation_y/boxes/3_3.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Scaling</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/scaling/boxes/3_3.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/scaling/boxes/3_3.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XY</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_xy/boxes/3_3.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_xy/boxes/3_3.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_xz/boxes/3_3.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_xz/boxes/3_3.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
           </div>
         </div>
@@ -1438,57 +1228,39 @@ Below we demonstrate some of the interactive operations made possible by using N
           <div class="operations-grid">
             <div class="operation-cell">
               <label>Geometry XY</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/geometry_xy/boxes/3_4.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/geometry_xy/boxes/3_4.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Geometry XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/geometry_xz/boxes/3_4.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/geometry_xz/boxes/3_4.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Rotation Y</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/rotation_y/boxes/3_4.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/rotation_y/boxes/3_4.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Scaling</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/scaling/boxes/3_4.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/scaling/boxes/3_4.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XY</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_xy/boxes/3_4.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_xy/boxes/3_4.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_xz/boxes/3_4.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/waymo/translation_xz/boxes/3_4.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
           </div>
         </div>
@@ -1531,93 +1303,63 @@ Below we demonstrate some of the interactive operations made possible by using N
           <div class="operations-grid">
             <div class="operation-cell">
               <label>Geometry XY</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_xy/boxes/1_0.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_xy/boxes/1_0.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Geometry XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_xz/boxes/1_0.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_xz/boxes/1_0.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Geometry YZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_yz/boxes/1_0.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_yz/boxes/1_0.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Rotation X</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_x/boxes/1_0.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_x/boxes/1_0.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Rotation Y</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_y/boxes/1_0.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_y/boxes/1_0.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Rotation Z</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_z/boxes/1_0.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_z/boxes/1_0.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Scaling</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/scaling/boxes/1_0.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/scaling/boxes/1_0.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XY</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_xy/boxes/1_0.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_xy/boxes/1_0.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_xz/boxes/1_0.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_xz/boxes/1_0.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation YZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_yz/boxes/1_0.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_yz/boxes/1_0.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
           </div>
         </div>
@@ -1644,93 +1386,63 @@ Below we demonstrate some of the interactive operations made possible by using N
           <div class="operations-grid">
             <div class="operation-cell">
               <label>Geometry XY</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_xy/boxes/1_2.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_xy/boxes/1_2.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Geometry XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_xz/boxes/1_2.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_xz/boxes/1_2.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Geometry YZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_yz/boxes/1_2.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_yz/boxes/1_2.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Rotation X</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_x/boxes/1_2.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_x/boxes/1_2.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Rotation Y</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_y/boxes/1_2.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_y/boxes/1_2.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Rotation Z</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_z/boxes/1_2.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_z/boxes/1_2.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Scaling</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/scaling/boxes/1_2.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/scaling/boxes/1_2.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XY</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_xy/boxes/1_2.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_xy/boxes/1_2.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_xz/boxes/1_2.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_xz/boxes/1_2.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation YZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_yz/boxes/1_2.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_yz/boxes/1_2.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
           </div>
         </div>
@@ -1757,93 +1469,63 @@ Below we demonstrate some of the interactive operations made possible by using N
           <div class="operations-grid">
             <div class="operation-cell">
               <label>Geometry XY</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_xy/boxes/1_3.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_xy/boxes/1_3.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Geometry XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_xz/boxes/1_3.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_xz/boxes/1_3.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Geometry YZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_yz/boxes/1_3.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_yz/boxes/1_3.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Rotation X</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_x/boxes/1_3.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_x/boxes/1_3.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Rotation Y</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_y/boxes/1_3.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_y/boxes/1_3.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Rotation Z</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_z/boxes/1_3.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_z/boxes/1_3.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Scaling</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/scaling/boxes/1_3.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/scaling/boxes/1_3.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XY</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_xy/boxes/1_3.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_xy/boxes/1_3.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_xz/boxes/1_3.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_xz/boxes/1_3.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation YZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_yz/boxes/1_3.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_yz/boxes/1_3.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
           </div>
         </div>
@@ -1870,93 +1552,63 @@ Below we demonstrate some of the interactive operations made possible by using N
           <div class="operations-grid">
             <div class="operation-cell">
               <label>Geometry XY</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_xy/boxes/1_6.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_xy/boxes/1_6.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Geometry XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_xz/boxes/1_6.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_xz/boxes/1_6.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Geometry YZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_yz/boxes/1_6.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_yz/boxes/1_6.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Rotation X</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_x/boxes/1_6.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_x/boxes/1_6.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Rotation Y</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_y/boxes/1_6.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_y/boxes/1_6.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Rotation Z</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_z/boxes/1_6.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_z/boxes/1_6.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Scaling</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/scaling/boxes/1_6.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/scaling/boxes/1_6.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XY</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_xy/boxes/1_6.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_xy/boxes/1_6.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_xz/boxes/1_6.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_xz/boxes/1_6.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation YZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_yz/boxes/1_6.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_yz/boxes/1_6.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
           </div>
         </div>
@@ -1983,66 +1635,45 @@ Below we demonstrate some of the interactive operations made possible by using N
           <div class="operations-grid">
             <div class="operation-cell">
               <label>Geometry XY</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_xy/boxes/2_2.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_xy/boxes/2_2.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Geometry YZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_yz/boxes/2_2.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_yz/boxes/2_2.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Rotation Y</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_y/boxes/2_2.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_y/boxes/2_2.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Rotation Z</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_z/boxes/2_2.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_z/boxes/2_2.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XY</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_xy/boxes/2_2.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_xy/boxes/2_2.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_xz/boxes/2_2.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_xz/boxes/2_2.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation YZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_yz/boxes/2_2.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_yz/boxes/2_2.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
           </div>
         </div>
@@ -2069,66 +1700,45 @@ Below we demonstrate some of the interactive operations made possible by using N
           <div class="operations-grid">
             <div class="operation-cell">
               <label>Geometry XY</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_xy/boxes/2_3.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_xy/boxes/2_3.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Geometry YZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_yz/boxes/2_3.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_yz/boxes/2_3.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Rotation Y</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_y/boxes/2_3.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_y/boxes/2_3.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Rotation Z</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_z/boxes/2_3.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_z/boxes/2_3.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XY</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_xy/boxes/2_3.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_xy/boxes/2_3.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_xz/boxes/2_3.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_xz/boxes/2_3.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation YZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_yz/boxes/2_3.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_yz/boxes/2_3.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
           </div>
         </div>
@@ -2155,66 +1765,45 @@ Below we demonstrate some of the interactive operations made possible by using N
           <div class="operations-grid">
             <div class="operation-cell">
               <label>Geometry XY</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_xy/boxes/2_6.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_xy/boxes/2_6.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Geometry YZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_yz/boxes/2_6.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/geometry_yz/boxes/2_6.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Rotation Y</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_y/boxes/2_6.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_y/boxes/2_6.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Rotation Z</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_z/boxes/2_6.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/rotation_z/boxes/2_6.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XY</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_xy/boxes/2_6.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_xy/boxes/2_6.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation XZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_xz/boxes/2_6.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_xz/boxes/2_6.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation YZ</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_yz/boxes/2_6.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/movi-e/translation_yz/boxes/2_6.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
           </div>
         </div>
@@ -2244,8 +1833,8 @@ Below we demonstrate some of the interactive operations made possible by using N
           <div class="original-grid">
             <div class="media-item">
               <label>Source w/ Bounding Boxes</label>
-              <video class="original-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/egotracks/original/src/2_0.mp4" type="video/mp4">
+              <video class="original-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/egotracks/original/src/2_0.mp4" type="video/mp4">
               </video>
             </div>
           </div>
@@ -2255,21 +1844,15 @@ Below we demonstrate some of the interactive operations made possible by using N
           <div class="operations-grid">
             <div class="operation-cell">
               <label>Scaling</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/egotracks/scaling/2_0.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/egotracks/scaling/2_0.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/egotracks/translation/2_0.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/egotracks/translation/2_0.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
           </div>
         </div>
@@ -2283,8 +1866,8 @@ Below we demonstrate some of the interactive operations made possible by using N
           <div class="original-grid">
             <div class="media-item">
               <label>Source w/ Bounding Boxes</label>
-              <video class="original-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/egotracks/original/src/3_0.mp4" type="video/mp4">
+              <video class="original-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/egotracks/original/src/3_0.mp4" type="video/mp4">
               </video>
             </div>
           </div>
@@ -2294,21 +1877,15 @@ Below we demonstrate some of the interactive operations made possible by using N
           <div class="operations-grid">
             <div class="operation-cell">
               <label>Scaling</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/egotracks/scaling/3_0.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/egotracks/scaling/3_0.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/egotracks/translation/3_0.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/egotracks/translation/3_0.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
           </div>
         </div>
@@ -2322,8 +1899,8 @@ Below we demonstrate some of the interactive operations made possible by using N
           <div class="original-grid">
             <div class="media-item">
               <label>Source w/ Bounding Boxes</label>
-              <video class="original-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/egotracks/original/src/5_4.mp4" type="video/mp4">
+              <video class="original-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/egotracks/original/src/5_4.mp4" type="video/mp4">
               </video>
             </div>
           </div>
@@ -2333,21 +1910,15 @@ Below we demonstrate some of the interactive operations made possible by using N
           <div class="operations-grid">
             <div class="operation-cell">
               <label>Scaling</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/egotracks/scaling/5_4.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/egotracks/scaling/5_4.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
             <div class="operation-cell">
               <label>Translation</label>
-              <video class="operation-video" autoplay loop muted playsinline>
-                <source src="https://neural-usd.escontrela.me/neural_usd_examples/egotracks/translation/5_4.mp4" type="video/mp4">
+              <video class="operation-video" preload="none" loop muted playsinline>
+                <source data-src="https://neural-usd.escontrela.me/neural_usd_examples/egotracks/translation/5_4.mp4" type="video/mp4">
               </video>
-              <script>
-                document.currentScript.previousElementSibling.playbackRate = 0.0625;
-              </script>
             </div>
           </div>
         </div>

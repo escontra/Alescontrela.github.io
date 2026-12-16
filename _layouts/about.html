@@ -18,15 +18,16 @@ layout: default
       {%- if site.profile.image %}
 
       {% if site.profile.image_cicular %}
-      {%- assign profile_image_class = "img-fluid z-dept-1 rounded-circle" -%}
+      {%- assign profile_image_class = "img-fluid z-depth-1 rounded-circle" -%}
       {% else %}
-      {%- assign profile_image_class = "img-fluid z-dept-1 rounded" -%}
+      {%- assign profile_image_class = "img-fluid z-depth-1 rounded" -%}
       {% endif %}
 
+      {% capture profile_alt %}{{ site.first_name }} {{ site.last_name }}{% endcapture %}
       {% include figure.html
       path=site.profile.image
       class=profile_image_class
-      alt=site.profile.image -%}
+      alt=profile_alt -%}
       {% endif -%}
       {%- if site.profile.address %}
       <div class="address">

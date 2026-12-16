@@ -32,54 +32,44 @@ show_title: false
 ## Japan
 ---
 
-<div class="carousel" data-flickity='{ "fullscreen": true, "lazyLoad": 1, "draggable": true, "wrapAround": true, "contain": true}'>
-  <div class="carousel-cell">
-    <img class="carousel-cell-image"
-      data-flickity-lazyload="https://site-images.escontrela.me/rush.avif"/>
-  </div>
-  <div class="carousel-cell">
-    <img class="carousel-cell-image"
-      data-flickity-lazyload="https://site-images.escontrela.me/egret.avif"/>
-  </div>
-  <div class="carousel-cell">
-    <img class="carousel-cell-image"
-      data-flickity-lazyload="https://site-images.escontrela.me/chopsticks.avif"/>
-  </div>
-  <div class="carousel-cell">
-    <img class="carousel-cell-image"
-      data-flickity-lazyload="https://site-images.escontrela.me/glow-2.avif"/>
-  </div>
-  <div class="carousel-cell">
-    <img class="carousel-cell-image"
-      data-flickity-lazyload="https://site-images.escontrela.me/waterfall-2.avif"/>
-  </div>
-  <div class="carousel-cell">
-    <img class="carousel-cell-image"
-      data-flickity-lazyload="https://site-images.escontrela.me/train.avif"/>
-  </div>
-  <div class="carousel-cell">
-    <img class="carousel-cell-image"
-      data-flickity-lazyload="https://site-images.escontrela.me/streetlamp-2.avif"/>
-  </div>
-  <div class="carousel-cell">
-    <img class="carousel-cell-image"
-      data-flickity-lazyload="https://site-images.escontrela.me/blur.avif"/>
-  </div>
-  <div class="carousel-cell">
-    <img class="carousel-cell-image"
-      data-flickity-lazyload="https://site-images.escontrela.me/girls-2.avif"/>
-  </div>
-  <div class="carousel-cell">
-    <img class="carousel-cell-image"
-      data-flickity-lazyload="https://site-images.escontrela.me/reflection.avif"/>
-  </div>
-  <div class="carousel-cell">
-    <img class="carousel-cell-image"
-      data-flickity-lazyload="https://site-images.escontrela.me/shrine-2.avif"/>
-  </div>
-  <div class="carousel-cell">
-    <img class="carousel-cell-image"
-      data-flickity-lazyload="https://site-images.escontrela.me/skate.avif"/>
+<div class="photo-carousel" data-photo-carousel aria-roledescription="carousel" aria-label="Japan photography">
+  <div class="photo-carousel-track" tabindex="0">
+    <div class="photo-carousel-slide">
+      <img class="photo-carousel-img" data-src="https://site-images.escontrela.me/rush.avif" alt="Japan photo 1" decoding="async"/>
+    </div>
+    <div class="photo-carousel-slide">
+      <img class="photo-carousel-img" data-src="https://site-images.escontrela.me/egret.avif" alt="Japan photo 2" decoding="async"/>
+    </div>
+    <div class="photo-carousel-slide">
+      <img class="photo-carousel-img" data-src="https://site-images.escontrela.me/chopsticks.avif" alt="Japan photo 3" decoding="async"/>
+    </div>
+    <div class="photo-carousel-slide">
+      <img class="photo-carousel-img" data-src="https://site-images.escontrela.me/glow-2.avif" alt="Japan photo 4" decoding="async"/>
+    </div>
+    <div class="photo-carousel-slide">
+      <img class="photo-carousel-img" data-src="https://site-images.escontrela.me/waterfall-2.avif" alt="Japan photo 5" decoding="async"/>
+    </div>
+    <div class="photo-carousel-slide">
+      <img class="photo-carousel-img" data-src="https://site-images.escontrela.me/train.avif" alt="Japan photo 6" decoding="async"/>
+    </div>
+    <div class="photo-carousel-slide">
+      <img class="photo-carousel-img" data-src="https://site-images.escontrela.me/streetlamp-2.avif" alt="Japan photo 7" decoding="async"/>
+    </div>
+    <div class="photo-carousel-slide">
+      <img class="photo-carousel-img" data-src="https://site-images.escontrela.me/blur.avif" alt="Japan photo 8" decoding="async"/>
+    </div>
+    <div class="photo-carousel-slide">
+      <img class="photo-carousel-img" data-src="https://site-images.escontrela.me/girls-2.avif" alt="Japan photo 9" decoding="async"/>
+    </div>
+    <div class="photo-carousel-slide">
+      <img class="photo-carousel-img" data-src="https://site-images.escontrela.me/reflection.avif" alt="Japan photo 10" decoding="async"/>
+    </div>
+    <div class="photo-carousel-slide">
+      <img class="photo-carousel-img" data-src="https://site-images.escontrela.me/shrine-2.avif" alt="Japan photo 11" decoding="async"/>
+    </div>
+    <div class="photo-carousel-slide">
+      <img class="photo-carousel-img" data-src="https://site-images.escontrela.me/skate.avif" alt="Japan photo 12" decoding="async"/>
+    </div>
   </div>
 </div>
 
@@ -138,34 +128,29 @@ show_title: false
 ## San Francisco Fleet Week
 ---
 
-<div class="carousel" data-flickity='{ "fullscreen": true, "lazyLoad": 1, "draggable": true, "wrapAround": true, "contain": true}'>
-  <div class="carousel-cell">
-    <img class="carousel-cell-image"
-      data-flickity-lazyload="https://site-images.escontrela.me/_DSC6594-Enhanced-NR.avif"/>
-  </div>
-  <div class="carousel-cell">
-    <img class="carousel-cell-image"
-      data-flickity-lazyload="https://site-images.escontrela.me/_DSC7112-Enhanced-NR.avif"/>
-  </div>
-  <div class="carousel-cell">
-    <img class="carousel-cell-image"
-      data-flickity-lazyload="https://site-images.escontrela.me/_DSC7142-Enhanced-NR.avif"/>
-  </div>
-  <div class="carousel-cell">
-    <img class="carousel-cell-image"
-      data-flickity-lazyload="https://site-images.escontrela.me/_DSC7262-Enhanced-NR.avif"/>
-  </div>
-  <div class="carousel-cell">
-    <img class="carousel-cell-image"
-      data-flickity-lazyload="https://site-images.escontrela.me/_DSC7436-Enhanced-NR.avif"/>
-  </div>
-  <div class="carousel-cell">
-    <img class="carousel-cell-image"
-      data-flickity-lazyload="https://site-images.escontrela.me/_DSC7497-Enhanced-NR.avif"/>
-  </div>
-  <div class="carousel-cell">
-    <img class="carousel-cell-image"
-      data-flickity-lazyload="https://site-images.escontrela.me/_DSC7507-Enhanced-NR.avif"/>
+<div class="photo-carousel" data-photo-carousel aria-roledescription="carousel" aria-label="San Francisco Fleet Week photography">
+  <div class="photo-carousel-track" tabindex="0">
+    <div class="photo-carousel-slide">
+      <img class="photo-carousel-img" data-src="https://site-images.escontrela.me/_DSC6594-Enhanced-NR.avif" alt="San Francisco Fleet Week photo 1" decoding="async"/>
+    </div>
+    <div class="photo-carousel-slide">
+      <img class="photo-carousel-img" data-src="https://site-images.escontrela.me/_DSC7112-Enhanced-NR.avif" alt="San Francisco Fleet Week photo 2" decoding="async"/>
+    </div>
+    <div class="photo-carousel-slide">
+      <img class="photo-carousel-img" data-src="https://site-images.escontrela.me/_DSC7142-Enhanced-NR.avif" alt="San Francisco Fleet Week photo 3" decoding="async"/>
+    </div>
+    <div class="photo-carousel-slide">
+      <img class="photo-carousel-img" data-src="https://site-images.escontrela.me/_DSC7262-Enhanced-NR.avif" alt="San Francisco Fleet Week photo 4" decoding="async"/>
+    </div>
+    <div class="photo-carousel-slide">
+      <img class="photo-carousel-img" data-src="https://site-images.escontrela.me/_DSC7436-Enhanced-NR.avif" alt="San Francisco Fleet Week photo 5" decoding="async"/>
+    </div>
+    <div class="photo-carousel-slide">
+      <img class="photo-carousel-img" data-src="https://site-images.escontrela.me/_DSC7497-Enhanced-NR.avif" alt="San Francisco Fleet Week photo 6" decoding="async"/>
+    </div>
+    <div class="photo-carousel-slide">
+      <img class="photo-carousel-img" data-src="https://site-images.escontrela.me/_DSC7507-Enhanced-NR.avif" alt="San Francisco Fleet Week photo 7" decoding="async"/>
+    </div>
   </div>
 </div>
 

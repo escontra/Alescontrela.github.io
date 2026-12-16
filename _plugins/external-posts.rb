@@ -20,12 +20,15 @@ module ExternalPosts
             doc = Jekyll::Document.new(
               path, { :site => site, :collection => site.collections['posts'] }
             )
+            doc.data['layout'] = 'default';
             doc.data['external_source'] = src['name'];
             doc.data['feed_content'] = e.content;
             doc.data['title'] = "#{e.title}";
             doc.data['description'] = e.summary;
             doc.data['date'] = e.published;
             doc.data['redirect'] = e.url;
+            doc.data['sitemap'] = false;
+            doc.content = %(<p>Redirecting to <a href="#{e.url}">#{e.title}</a>...</p>)
             site.collections['posts'].docs << doc
           end
         end

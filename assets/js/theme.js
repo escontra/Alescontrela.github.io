@@ -13,19 +13,19 @@ let setTheme = (theme) =>  {
   transTheme();
   setHighlight(theme);
 
-  if (theme) {
+  if (theme === "dark" || theme === "light") {
     document.documentElement.setAttribute("data-theme", theme);
-  }
-  else {
+    localStorage.setItem("theme", theme);
+  } else {
     document.documentElement.removeAttribute("data-theme");
+    localStorage.removeItem("theme");
   }
-  localStorage.setItem("theme", theme);
   
   // Updates the background of medium-zoom overlay.
   if (typeof medium_zoom !== 'undefined') {
     medium_zoom.update({
       background: getComputedStyle(document.documentElement)
-          .getPropertyValue('--global-bg-color') + 'ee',  // + 'ee' for trasparency.
+          .getPropertyValue('--global-bg-color').trim() + 'ee',  // + 'ee' for transparency.
     })
   }
 };
@@ -50,13 +50,9 @@ let transTheme = () => {
 
 
 let initTheme = (theme) => {
-  if (theme == null || theme == 'null') {
-    const userPref = window.matchMedia;
-    if (userPref && userPref('(prefers-color-scheme: dark)').matches) {
-        theme = 'dark';
-    }
+  if (theme !== 'dark' && theme !== 'light') {
+    theme = getPreferredColorScheme();
   }
-  
   setTheme(theme);
 }
 
@@ -78,14 +74,6 @@ function updateColorScheme(){
 if(window.matchMedia){
   var colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
   colorSchemeQuery.addEventListener('change', updateColorScheme);
-}
-
-/* Clear the theme local storage upon first load */
-window.onload = function () {
-  if (localStorage.getItem("hasCodeRunBefore") === null) {
-      localStorage.removeItem("theme");
-      localStorage.setItem("hasCodeRunBefore", true);
-  }
 }
 
 initTheme(localStorage.getItem("theme"));

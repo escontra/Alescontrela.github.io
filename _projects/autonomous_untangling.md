@@ -7,10 +7,10 @@ importance: 5
 category: work
 ---
 <div class="row">
-    <div class="text-center col-6 col-sm-6 mt-6 mt-md-0">
+    <div class="text-center col-6 col-sm-6 mt-4 mt-md-0">
         <h4><a href="https://arxiv.org/abs/2207.07813">Paper</a></h4>
     </div>
-    <div class="text-center col-6 col-sm-6 mt-6 mt-md-0">
+    <div class="text-center col-6 col-sm-6 mt-4 mt-md-0">
         <h4><a href="https://twitter.com/vainavi_v/status/1553829336515416064?s=20&t=ZX_0LUWEp-_JewObBaZWNQ">Twitter</a></h4>
     </div>
 </div>
@@ -59,7 +59,7 @@ The following video briefly summarizes the SGTM algorithm. Our <a href="https://
 </div>
 
 
-## RSS 2021 Spotlight
+## RSS 2022 Spotlight
 ---
 
 {% raw %}

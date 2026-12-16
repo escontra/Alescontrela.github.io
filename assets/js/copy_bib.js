@@ -5,7 +5,7 @@ hiddenBibs.forEach(function (hiddenBib) {
 
   hiddenBib = hiddenBib.parentElement;
 
-  linebreak = document.createElement("hr");
+  const linebreak = document.createElement("hr");
   hiddenBib.append(linebreak);
 
   var copyButton = document.createElement('button');

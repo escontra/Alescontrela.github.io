@@ -4,7 +4,12 @@
   <!-- Head -->
   <head>
   {%- if page.redirect -%}
+    {%- if page.redirect == true -%}
     <meta http-equiv="refresh" content="3; url={{ site.baseurl | prepend: site.url }}/" />
+    {%- else -%}
+    <meta http-equiv="refresh" content="0; url={{ page.redirect }}" />
+    <link rel="canonical" href="{{ page.redirect }}" />
+    {%- endif -%}
   {%- endif -%}
   {% include head.html %}
   </head>

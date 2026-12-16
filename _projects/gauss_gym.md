@@ -8,8 +8,8 @@ category: work
 ---
 
 <style>
-/* Rounded borders and shadows for all content images */
-img {
+/* Rounded borders and shadows for content images */
+.post article img {
   border-radius: 12px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
@@ -180,22 +180,24 @@ document.addEventListener('DOMContentLoaded', function() {
     try {
       console.log('[VideoBanner] Fetching manifest from:', MANIFEST_URL);
 
-      const response = await fetch(MANIFEST_URL, {
-        mode: 'cors',
-        credentials: 'omit',
-        headers: {
-          'Accept': 'application/json'
-        }
-      });
-
-      console.log('[VideoBanner] Response status:', response.status);
-
-      if (!response.ok) {
-        throw new Error('HTTP ' + response.status + ': ' + response.statusText);
+      if (!window.__gaussGymManifestPromise) {
+        window.__gaussGymManifestPromise = fetch(MANIFEST_URL, {
+          mode: 'cors',
+          credentials: 'omit',
+          headers: {
+            'Accept': 'application/json'
+          }
+        }).then(function(response) {
+          console.log('[VideoBanner] Response status:', response.status);
+          if (!response.ok) {
+            throw new Error('HTTP ' + response.status + ': ' + response.statusText);
+          }
+          return response.json();
+        });
       }
 
-      const data = await response.json();
-      const allVideos = data.videos || [];
+      const data = await window.__gaussGymManifestPromise;
+      const allVideos = (data.videos || []).slice();
       console.log('[VideoBanner] Loaded', allVideos.length, 'videos from manifest');
 
       if (allVideos.length === 0) {
@@ -1084,20 +1086,23 @@ async function loadShowcaseVideos() {
   const MANIFEST_URL = BUCKET_URL + '/videos_good.json';
 
   try {
-    const response = await fetch(MANIFEST_URL, {
-      mode: 'cors',
-      credentials: 'omit',
-      headers: {
-        'Accept': 'application/json'
-      }
-    });
-
-    if (!response.ok) {
-      throw new Error('HTTP ' + response.status + ': ' + response.statusText);
+    if (!window.__gaussGymManifestPromise) {
+      window.__gaussGymManifestPromise = fetch(MANIFEST_URL, {
+        mode: 'cors',
+        credentials: 'omit',
+        headers: {
+          'Accept': 'application/json'
+        }
+      }).then(function(response) {
+        if (!response.ok) {
+          throw new Error('HTTP ' + response.status + ': ' + response.statusText);
+        }
+        return response.json();
+      });
     }
 
-    const data = await response.json();
-    showcaseVideosCache = data.videos || [];
+    const data = await window.__gaussGymManifestPromise;
+    showcaseVideosCache = (data.videos || []).slice();
     console.log('[VideoShowcase] Loaded', showcaseVideosCache.length, 'videos from manifest');
 
     // Load initial videos
@@ -1239,10 +1244,10 @@ A critical challenge in sim-to-real transfer is the visual gap between simulated
 
 <div style="text-align: center; margin: 30px 0;">
   <img src="https://gauss-gym.escontrela.me/motion_blur_compressed.png"
-       alt="Overview of all scenes"
+       alt="Simulated motion blur along camera twist vector"
        style="max-width: 100%; height: auto;">
   <p style="margin-top: 10px; font-size: 16px; color: var(--global-text-color-light); font-style: italic;">
-    Motion blur achieved by alpha-blending images along the cameras twist vector and is parameterized by the shutter speed, which can also be randomized.
+    Motion blur is achieved by alpha-blending images along the camera's twist vector and is parameterized by the shutter speed, which can also be randomized.
   </p>
 </div>
 
@@ -1257,7 +1262,7 @@ Creating diverse, high-quality training environments has traditionally been a bo
 
 <div style="text-align: center; margin: 30px 0;">
   <img src="https://gauss-gym.escontrela.me/data_compressed.png"
-       alt="Overview of all scenes"
+       alt="Automated scene extraction pipeline from videos"
        style="max-width: 100%; height: auto;">
 </div>
 
@@ -1265,7 +1270,7 @@ Creating diverse, high-quality training environments has traditionally been a bo
 
 <div style="text-align: center; margin: 30px 0;">
   <img src="https://gauss-gym.escontrela.me/veo_compressed.png"
-       alt="Overview of all scenes"
+       alt="3D scenes extracted from Veo generative video outputs"
        style="max-width: 100%; height: auto;">
 </div>
 
@@ -1286,7 +1291,7 @@ While photorealistic RGB rendering is essential for vision-based policies, many 
 
 <div style="text-align: center; margin: 30px 0;">
   <img src="https://gauss-gym.escontrela.me/amazon_depth_compressed.png"
-       alt="Overview of all scenes"
+       alt="Rendered RGB and depth maps from 3D Gaussian Splatting"
        style="max-width: 100%; height: auto;">
 </div>
 

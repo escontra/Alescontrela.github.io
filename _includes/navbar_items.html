@@ -12,8 +12,6 @@
     {%- endif -%}
 </a>
 </li> -->
-{% if site.blog_nav_title %}
-
 <!-- Other pages -->
 {%- assign sorted_pages = site.pages | sort: "nav_order" -%}
 {%- for p in sorted_pages -%}
@@ -46,8 +44,7 @@
 {%- endif -%}
 {%- endif -%}
 {% endfor -%}
-{%- if site.enable_darkmode %}
-
+{% if site.blog_nav_title %}
 <!-- Blog -->
 <li class="nav-item {% if page.url contains 'blog' %}active{% endif %}">
 <a class="nav-link" href="{{ '/blog/' | relative_url }}">{{ site.blog_nav_title }}
@@ -58,7 +55,8 @@
 </li>
 {%- endif %}
 
-<!-- Toogle theme mode -->
+{%- if site.enable_darkmode %}
+<!-- Toggle theme mode -->
 <li class="toggle-container">
 <button class="light-toggle" title="Change theme">
     <i class="fas fa-moon"></i>

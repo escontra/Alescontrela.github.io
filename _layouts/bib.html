@@ -31,19 +31,18 @@
                         {%- for author in entry.author_array -%}
                         {% assign max_n_authors = entry.max_n_authors |plus:0 %}
                         {%- if entry.max_n_authors -%}
-                        {%- if {{forloop.index}} > max_n_authors -%}
+                        {%- if forloop.index > max_n_authors -%}
                         <span>&#8230;</span>
                         {%- break -%}
                         {%- endif -%}
                         {%- endif -%}
 
-                        {%- assign author_idx = {{forloop.index}} -%}
+                        {%- assign author_idx = forloop.index -%}
+                        {%- assign special_text = "" -%}
                         {%- if entry.n_first_authors -%}
                         {% assign nfa = entry.n_first_authors | plus: 1 %}
                         {%- if author_idx < nfa -%}
                         {%- assign special_text = "*" -%}
-                        {%- else -%}
-                        {%- assign special_text = "" -%}
                         {%- endif -%}
                         {%- endif -%}
 

@@ -24,7 +24,7 @@ category: work
 
 <br/>
 
-<div class="row justify-content-sm-center gx-5 gy-5">
+<div class="row justify-content-sm-center">
     <a href="https://www.dailymail.co.uk/sciencetech/article-11024615/Robot-dog-walk-ONE-hour-training-scientists-hope-play-fetch-future.html" class="col col-6 col-sm-4 col-md-3 col-lg-3 col-xl-3 mb-2">
         <img style="padding: 5% 5% 5% 5%;" class="card-img border bg-white rounded" src="/assets/img/dailymail.png"
           alt="Card image cap"> 
@@ -41,7 +41,7 @@ category: work
         <img class="card-img bg-white rounded" src="/assets/img/techxplore.png"
           alt="Card image cap"> 
     </a>
-    <a href="https://www.bbc.co.uk/programmes/m001ph7q?at_medium=social&at_campaign=Social_Flow&at_link_id=31E9265C-3ABA-11EE-AC4C-3A0479A687CD&at_campaign_type=owned&at_format=video&at_ptr_name=twitter&at_link_type=web_link&at_bbc_team=editorial&" class="col col-6 col-sm-4 col-md-3 col-lg-3 col-xl-3 mb-2">
+    <a href="https://www.bbc.co.uk/programmes/m001ph7q?at_medium=social&at_campaign=Social_Flow&at_link_id=31E9265C-3ABA-11EE-AC4C-3A0479A687CD&at_campaign_type=owned&at_format=video&at_ptr_name=twitter&at_link_type=web_link&at_bbc_team=editorial&at_link_origin=BBCPanorama" class="col col-6 col-sm-4 col-md-3 col-lg-3 col-xl-3 mb-2">
         <img style="padding: 5% 5% 5% 5%;" class="card-img border bg-white rounded" src="/assets/img/bbc_one.png"
           alt="Card image cap"> 
     </a>

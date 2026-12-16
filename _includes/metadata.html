@@ -20,7 +20,9 @@
     {%- endif -%}
     {% if page.url == '/blog/index.html' %}
         {{ site.blog_nav_title }} | {{ title }}
-    {%- elsif page.title != "blank" and page.url != "/" -%}
+    {%- elsif page.type == 'year' -%}
+        {{ page.date | date: "%Y" }} | {{ title }}
+    {%- elsif page.title != "blank" and page.title != blank and page.url != "/" -%}
         {{ page.title }} | {{ title }}
     {%- else -%}
         {{ title }}

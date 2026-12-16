@@ -28,16 +28,16 @@ category: work
 </div> -->
 
 <div class="row">
-    <div class="text-center col-3 col-sm-3 mt-4 mt-md-0">
+    <div class="text-center col-6 col-sm-3 mt-3 mt-sm-0">
         <h3><a href="https://arxiv.org/pdf/2305.14343.pdf">Paper<br/><i class="fas fa-file-pdf"></i></a></h3>
     </div>
-    <div class="text-center col-3 col-sm-3 mt-4 mt-md-0">
+    <div class="text-center col-6 col-sm-3 mt-3 mt-sm-0">
         <h3><a href="https://twitter.com/AleEscontrela/status/1661363555495710721?s=20">Twitter<br/><i class="fab fa-x-twitter"></i></a></h3>
     </div>
-    <div class="text-center col-3 col-sm-3 mt-4 mt-md-0">
+    <div class="text-center col-6 col-sm-3 mt-3 mt-sm-0">
         <h3><a href="https://github.com/Alescontrela/viper_rl#downloading-data">Data<br/><i class="fas fa-database"></i></a></h3>
     </div>
-    <div class="text-center col-3 col-sm-3 mt-4 mt-md-0">
+    <div class="text-center col-6 col-sm-3 mt-3 mt-sm-0">
         <h3><a href="https://github.com/Alescontrela/viper_rl">Code<br/><i class="fas fa-file-code"></i></a></h3>
     </div>
 </div>
@@ -104,7 +104,7 @@ following maximum likelihood objective:
 
 $$\max_{\theta} \sum_{t=1}^T \sum_{i=1}^Z \log p_\theta(z^i_t \mid z^{1:i-1}_t, z_{1:t-1}),$$
 
-The resulting video model is able to produce videos that capture the complex dynamics and behaviors in each environment. For example, a single task-conditond video model trained on 45 RLBench tasks across two arms produces rollouts which accurately model each task:
+The resulting video model is able to produce videos that capture the complex dynamics and behaviors in each environment. For example, a single task-conditioned video model trained on 45 RLBench tasks across two arms produces rollouts which accurately model each task:
 
 
 <img class="mx-auto d-block img-fluid rounded" style="width: 100%;" src="/assets/gif/rlbench_samples_final.gif"/>
@@ -245,10 +245,9 @@ Sample video model rollouts for in distribution training tasks and an OOD arm/ta
 <figcaption class="figure-caption text-center">Sampled video predictions for in distribution reference videos (Left and Middle) and an OOD arm/task combination (Right). The video model displays cross-embodiment generalization to arm/task combination not observed in the training data. Video model generalization can enable specifying new tasks where no reference data is available.</figcaption>
 </figure>
 
-Even though the video model was not directly trained on demon-
-strations of the Franka Panda arm to solve the
+Even though the video model was not directly trained on demonstrations of the Franka Panda arm to solve the
 saucepan task in RLBench, it is able to generate
-reasonable trajectories for the arm and task combination
+reasonable trajectories for the arm and task combination.
 
 
 We observe that these generalization capabilities also extend to downstream RL, where we use our trained video model with VIPER to learn a policy for the Franka Robot arm to solve an OOD task without requiring demos for that specific task and arm combination. These results demonstrate a promising direction for future work in applying VIPER to larger scale video models that will be able to better generalize and learn desired behaviors only through a few demonstrations.
@@ -267,12 +266,12 @@ We observe that these generalization capabilities also extend to downstream RL, 
 ## Visualizing Video Model Uncertainty
 ---
 
-We can visualize the the uncertainty of the video model by upsampling per-frame log-probabilities for each VQCode. We find that the video model correctly assigns low log probs to trajectories that are not consistent with the reference videos, and high log probs to trajectories that are consistent with the reference videos. We show this for low return trajectories and expert trajectories in the figure below:
+We can visualize the uncertainty of the video model by upsampling per-frame log-probabilities for each VQCode. We find that the video model correctly assigns low log probs to trajectories that are not consistent with the reference videos, and high log probs to trajectories that are consistent with the reference videos. We show this for low return trajectories and expert trajectories in the figure below:
 
 <figure class="figure mx-auto d-block">
 <div class="row form-group">
     <div class="text-center col-6 col-sm-6 col-md-6 mt-4 mt-md-0">
-        <img class="mx-auto d-block w-100 rounded border border-danger" style="border-width: 10px !important; width: 100%;" src="/assets/gif/VIPER/uncertainty_atari_bad.gif"/>
+        <img class="mx-auto d-block w-100 rounded border border-danger" style="border-width: 3px !important; width: 100%;" src="/assets/gif/VIPER/uncertainty_atari_bad.gif"/>
     </div>
     <div class="text-center col-6 col-sm-6 col-md-6 mt-4 mt-md-0">
         <img class="mx-auto d-block w-100 rounded border border-success" style="border-width: 3px !important; width: 100%;" src="/assets/gif/VIPER/uncertainty_atari_good.gif"/>
@@ -294,7 +293,7 @@ We can visualize the the uncertainty of the video model by upsampling per-frame 
         <img class="mx-auto d-block w-100 rounded border border-success" style="border-width: 3px !important; width: 100%;" src="/assets/gif/VIPER/uncertainty_dmc_good.gif"/>
     </div>
 </div>
-<figcaption class="figure-caption text-center">Upsampled VQCode conditional log probabilities for low return trajectories (left) and expert trajectories (right). Visualizations correspond to Atari (top), RLBench (middle), and DeepMind Control (bottom). RLBench uses 16X16 VQCodes while DMC uses 8X8. Brighther colors correspond to higher log probabilities.</figcaption>
+<figcaption class="figure-caption text-center">Upsampled VQCode conditional log probabilities for low return trajectories (left) and expert trajectories (right). Visualizations correspond to Atari (top), RLBench (middle), and DeepMind Control (bottom). RLBench uses 16X16 VQCodes while DMC uses 8X8. Brighter colors correspond to higher log probabilities.</figcaption>
 </figure>
 
 <br/>
