@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+  <head>
+    {% include metadata.html %}
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="{{ '/photography/' | prepend: site.baseurl | prepend: site.url }}" />
+    <script>
+      window.location.replace("{{ '/photography/#' | append: page.target_hash | relative_url }}");
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <p>Redirecting to <a href="{{ '/photography/#' | append: page.target_hash | relative_url }}">{{ page.title }}</a>...</p>
+    </noscript>
+  </body>
+</html>

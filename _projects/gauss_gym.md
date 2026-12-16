@@ -3,6 +3,7 @@ layout: page
 title: "Gauss Gym"
 description: An open-source real-to-sim framework for learning locomotion from pixels
 img: assets/gif/gauss_gym_splash.gif
+og_image: /assets/img/og/gauss_gym.jpg
 importance: 0
 category: work
 ---

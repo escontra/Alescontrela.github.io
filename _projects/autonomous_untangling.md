@@ -3,6 +3,7 @@ layout: page
 title: "Autonomously Untangling Long Cables"
 description: Sliding and Grasping for Tangle Manipulation (SGTM)
 img: assets/img/autonomous_untangling/knot_detection/12.png
+og_image: /assets/img/og/autonomous_untangling.jpg
 importance: 5
 category: work
 ---

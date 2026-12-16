@@ -3,6 +3,7 @@ layout: page
 title: "Neural USD: Scalable Scene Editing via Differentiable Universal Scene Description"
 description: Interactive 3D scene editing using Neural USD representations
 img: https://neural-usd.escontrela.me/geometry.gif
+og_image: /assets/img/og/neural_usd.jpg
 importance: 1
 category: work
 ---

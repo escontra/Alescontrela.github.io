@@ -13,11 +13,34 @@ for (const heading of headings) {
     if (heading.closest('.banner-overlay, .glow-box') || heading.querySelector('.heading-anchor')) {
         continue;
     }
+    const isPhotoSection = Boolean(heading.closest('.photo-section'));
     const linkIcon = document.createElement('a');
     linkIcon.className = 'heading-anchor';
-    linkIcon.setAttribute('href', `#${heading.id}`);
-    linkIcon.setAttribute('aria-label', 'Link to section');
-    linkIcon.textContent = '#';
+    if (isPhotoSection) {
+        const sharePath = `/photography/${heading.id}/`;
+        linkIcon.setAttribute('href', sharePath);
+        linkIcon.setAttribute('aria-label', 'Copy shareable link with preview');
+        linkIcon.setAttribute('title', 'Copy shareable link');
+        linkIcon.textContent = '#';
+        linkIcon.addEventListener('click', (e) => {
+            e.preventDefault();
+            const shareUrl = `${window.location.origin}${sharePath}`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(shareUrl).catch(() => {});
+            }
+            history.replaceState(null, '', `#${heading.id}`);
+            linkIcon.textContent = 'Copied!';
+            linkIcon.classList.add('is-copied');
+            setTimeout(() => {
+                linkIcon.textContent = '#';
+                linkIcon.classList.remove('is-copied');
+            }, 1800);
+        });
+    } else {
+        linkIcon.setAttribute('href', `#${heading.id}`);
+        linkIcon.setAttribute('aria-label', 'Link to section');
+        linkIcon.textContent = '#';
+    }
     heading.appendChild(linkIcon);
 }
 

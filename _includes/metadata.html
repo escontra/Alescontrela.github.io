@@ -35,24 +35,46 @@
 {%- endif %}
 
 {%- if site.serve_og_meta %}
+    {%- assign og_page_title = title -%}
+    {%- if page.title != "blank" and page.title != blank and page.url != "/" -%}
+        {%- capture og_page_title -%}{{ page.title }} | {{ title }}{%- endcapture -%}
+    {%- endif -%}
+    {%- assign og_page_desc = site.description | strip -%}
+    {%- if page.description != blank -%}
+        {%- assign og_page_desc = page.description | strip -%}
+    {%- endif -%}
+    {%- assign raw_og_image = page.og_image | default: page.img | default: site.og_image -%}
+    {%- assign resolved_og_image = "" -%}
+    {%- if raw_og_image != blank -%}
+        {%- if raw_og_image contains '://' -%}
+            {%- assign resolved_og_image = raw_og_image -%}
+        {%- else -%}
+            {%- assign og_first_char = raw_og_image | slice: 0, 1 -%}
+            {%- if og_first_char == '/' -%}
+                {%- assign resolved_og_image = raw_og_image | prepend: site.baseurl | prepend: site.url -%}
+            {%- else -%}
+                {%- assign resolved_og_image = raw_og_image | prepend: '/' | prepend: site.baseurl | prepend: site.url -%}
+            {%- endif -%}
+        {%- endif -%}
+    {%- endif -%}
 
     <!-- OpenGraph -->
     <meta property="og:site_name" content="{{ title }}" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="{%- if page.title -%}{{ title }} | {{ page.title }}{%- else -%}{{ title }}{%- endif -%}" />
+    <meta property="og:title" content="{{ og_page_title }}" />
     <meta property="og:url" content="{{ page.url | prepend: site.baseurl | prepend: site.url | remove_first: 'index.html' }}" />
-    <meta property="og:description" content="{%- if page.description -%}{{ page.description }}{%- else -%}{{ site.description }}{%- endif -%}" />
-    {% if page.og_image or site.og_image -%}
-    <meta property="og:image" content="{%- if page.og_image -%}{{ page.og_image }}{%- else -%}{{ site.og_image }}{%- endif -%}" />
+    <meta property="og:description" content="{{ og_page_desc }}" />
+    {% if resolved_og_image != blank -%}
+    <meta property="og:image" content="{{ resolved_og_image }}" />
     {%- endif %}
     <meta property="og:locale" content="{{ site.lang }}" />
 
     <!-- Twitter card -->
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="{%- if page.title -%}{{ page.title }}{%- else -%}{{ title }}{%- endif -%}" />
-    <meta name="twitter:description" content="{%- if page.description -%}{{ page.description }}{%- else -%}{{ site.description }}{%- endif -%}" />
-    {% if page.og_image or site.og_image -%}
-    <meta name="twitter:image" content="{%- if page.og_image -%}{{ page.og_image }}{%- else -%}{{ site.og_image }}{%- endif -%}" />
+    <meta name="twitter:card" content="{% if page.og_image or page.img %}summary_large_image{% else %}summary{% endif %}" />
+    <meta name="twitter:title" content="{{ og_page_title }}" />
+    <meta name="twitter:description" content="{{ og_page_desc }}" />
+    {% if resolved_og_image != blank -%}
+    <meta name="twitter:image" content="{{ resolved_og_image }}" />
     {%- endif %}
     {% if site.twitter_username -%}
     <meta name="twitter:site" content="@{{ site.twitter_username }}" />

@@ -76,6 +76,15 @@ h2[id], h3[id] {
       -webkit-text-fill-color: var(--global-theme-color);
       text-decoration: none;
     }
+
+    &.is-copied {
+      opacity: 1;
+      font-size: 0.78rem;
+      font-family: $font-mono;
+      color: var(--global-theme-color);
+      -webkit-text-fill-color: var(--global-theme-color);
+      vertical-align: middle;
+    }
   }
 
   &:hover .heading-anchor,
