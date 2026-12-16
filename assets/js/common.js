@@ -268,11 +268,6 @@ function initPhotoCarousels() {
             if (highPriority) {
                 img.setAttribute('fetchpriority', 'high');
             }
-            const src = img.dataset.src;
-            if (!src) {
-                img.classList.add('is-loaded');
-                return;
-            }
             const markLoaded = () => {
                 if (typeof img.decode === 'function') {
                     img.decode().catch(() => {}).finally(() => img.classList.add('is-loaded'));
@@ -280,6 +275,20 @@ function initPhotoCarousels() {
                     img.classList.add('is-loaded');
                 }
             };
+            if (img.getAttribute('src')) {
+                if (img.complete && img.naturalWidth > 0) {
+                    markLoaded();
+                } else {
+                    img.addEventListener('load', markLoaded, { once: true });
+                    img.addEventListener('error', () => img.classList.add('is-loaded'), { once: true });
+                }
+                return;
+            }
+            const src = img.dataset.src;
+            if (!src) {
+                img.classList.add('is-loaded');
+                return;
+            }
             img.addEventListener('load', markLoaded, { once: true });
             img.addEventListener('error', () => img.classList.add('is-loaded'), { once: true });
             img.src = src;

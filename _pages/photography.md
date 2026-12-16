@@ -35,7 +35,7 @@ show_title: false
 <div class="photo-carousel" data-photo-carousel aria-roledescription="carousel" aria-label="Japan photography">
   <div class="photo-carousel-track" tabindex="0">
     <div class="photo-carousel-slide">
-      <img class="photo-carousel-img" data-src="https://site-images.escontrela.me/rush.avif" alt="Japan photo 1" decoding="async"/>
+      <img class="photo-carousel-img is-loaded" src="https://site-images.escontrela.me/rush.avif" data-src="https://site-images.escontrela.me/rush.avif" alt="Japan photo 1" fetchpriority="high" decoding="async"/>
     </div>
     <div class="photo-carousel-slide">
       <img class="photo-carousel-img" data-src="https://site-images.escontrela.me/egret.avif" alt="Japan photo 2" decoding="async"/>
@@ -131,7 +131,7 @@ show_title: false
 <div class="photo-carousel" data-photo-carousel aria-roledescription="carousel" aria-label="San Francisco Fleet Week photography">
   <div class="photo-carousel-track" tabindex="0">
     <div class="photo-carousel-slide">
-      <img class="photo-carousel-img" data-src="https://site-images.escontrela.me/_DSC6594-Enhanced-NR.avif" alt="San Francisco Fleet Week photo 1" decoding="async"/>
+      <img class="photo-carousel-img is-loaded" src="https://site-images.escontrela.me/_DSC6594-Enhanced-NR.avif" data-src="https://site-images.escontrela.me/_DSC6594-Enhanced-NR.avif" alt="San Francisco Fleet Week photo 1" fetchpriority="high" decoding="async"/>
     </div>
     <div class="photo-carousel-slide">
       <img class="photo-carousel-img" data-src="https://site-images.escontrela.me/_DSC7112-Enhanced-NR.avif" alt="San Francisco Fleet Week photo 2" decoding="async"/>
