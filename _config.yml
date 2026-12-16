@@ -38,7 +38,7 @@ subtitle: AI Researcher
 # will use title and url fields
 # Take a look to https://github.com/jekyll/jekyll-feed for more customization
 
-rss_icon: true
+rss_icon: false
 
 # -----------------------------------------------------------------------------
 # Layout
@@ -70,7 +70,7 @@ twitter_username: alescontrela
 linkedin_username: # your LinkedIn user name
 scholar_userid: 53OxjmYAAAAJ 
 orcid_id: # your ORCID ID
-medium_username: alejandroescontrela
+medium_username: # your Medium user name
 quora_username: # your Quora username
 publons_id: # your ID on Publons
 research_gate_profile: # your profile on ResearchGate
