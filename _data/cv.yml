@@ -59,12 +59,12 @@
 - title: Open Source Projects
   type: time_table
   contents:
-    - title: <a href="https://github.com/Alescontrela/Numpy-CNN">Numpy-CNN</a>
+    - title: <a href="https://github.com/escontra/Numpy-CNN">Numpy-CNN</a>
       year: 2018
       description: A numpy-only implementation of a Convolutional Neural Network, from the ground up. 
-    - title: <a href="https://github.com/Alescontrela/AMP_for_hardware">AMP for Hardware</a>
+    - title: <a href="https://github.com/escontra/AMP_for_hardware">AMP for Hardware</a>
       year: 2021
-      description: Codebase for the <a href="https://github.com/Alescontrela/AMP_for_hardware">Adversarial Motion Priors Make Good Substitutes for Complex Reward Functions</a> project.
+      description: Codebase for the <a href="https://github.com/escontra/AMP_for_hardware">Adversarial Motion Priors Make Good Substitutes for Complex Reward Functions</a> project.
 
 - title: Honors and Awards
   type: time_table

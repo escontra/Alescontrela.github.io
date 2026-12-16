@@ -12,7 +12,7 @@ category: work
         <h3><a href="https://arxiv.org/abs/2312.11752">Paper<br/><i class="fas fa-file-pdf"></i></a></h3>
     </div>
     <div class="text-center col-6 col-sm-6 mt-4 mt-md-0">
-        <h3><a href="https://github.com/Alescontrela/score_matching_rl">Code<br/><i class="fas fa-file-code"></i></a></h3>
+        <h3><a href="https://github.com/escontra/score_matching_rl">Code<br/><i class="fas fa-file-code"></i></a></h3>
     </div>
 </div>
 <br/>

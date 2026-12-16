@@ -35,10 +35,10 @@ category: work
         <h3><a href="https://twitter.com/AleEscontrela/status/1661363555495710721?s=20">Twitter<br/><i class="fab fa-x-twitter"></i></a></h3>
     </div>
     <div class="text-center col-6 col-sm-3 mt-3 mt-sm-0">
-        <h3><a href="https://github.com/Alescontrela/viper_rl#downloading-data">Data<br/><i class="fas fa-database"></i></a></h3>
+        <h3><a href="https://github.com/escontra/viper_rl#downloading-data">Data<br/><i class="fas fa-database"></i></a></h3>
     </div>
     <div class="text-center col-6 col-sm-3 mt-3 mt-sm-0">
-        <h3><a href="https://github.com/Alescontrela/viper_rl">Code<br/><i class="fas fa-file-code"></i></a></h3>
+        <h3><a href="https://github.com/escontra/viper_rl">Code<br/><i class="fas fa-file-code"></i></a></h3>
     </div>
 </div>
 <br/>

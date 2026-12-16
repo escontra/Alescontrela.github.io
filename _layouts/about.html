@@ -3,57 +3,68 @@ layout: default
 ---
 
 <!-- about.html -->
-<div class="post">
-  <header class="post-header d-none d-sm-block">
-    <h1 class="post-title">
-      {% if site.title == "blank" -%}<span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-      {{ site.last_name }}{%- else -%}{{ site.title }}{%- endif %}
-    </h1>
-    <p class="desc">{{ site.subtitle }}</p>
-  </header>
-
+<div class="post about-page">
   <article>
-    {% if site.profile -%}
-    <div class="profile d-none d-sm-block float-{%- if site.profile.align == 'left' -%}left{%- else -%}right{%- endif -%}">
-      {%- if site.profile.image %}
+    <div class="about-hero">
+      <div class="about-hero-main">
+        <header class="post-header d-none d-sm-block">
+          <h1 class="post-title">
+            {% if site.title == "blank" -%}<span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
+            {{ site.last_name }}{%- else -%}{{ site.title }}{%- endif %}
+          </h1>
+          <p class="desc">{{ site.subtitle }}</p>
+        </header>
 
-      {% if site.profile.image_cicular %}
-      {%- assign profile_image_class = "img-fluid z-depth-1 rounded-circle" -%}
-      {% else %}
-      {%- assign profile_image_class = "img-fluid z-depth-1 rounded" -%}
-      {% endif %}
+        {%- if page.social %}
+        <div class="hero-social" aria-label="Social links">
+          {% include social_pills.html %}
+        </div>
+        {%- endif %}
 
-      {% capture profile_alt %}{{ site.first_name }} {{ site.last_name }}{% endcapture %}
-      {% include figure.html
-      path=site.profile.image
-      class=profile_image_class
-      alt=profile_alt -%}
-      {% endif -%}
-      {%- if site.profile.address %}
-      <div class="address">
-        {{ site.profile.address }}
+        <div class="about-bio">
+          {{ content }}
+        </div>
+      </div>
+
+      {% if site.profile -%}
+      <div class="profile d-none d-sm-block">
+        {%- if site.profile.image %}
+        {% if site.profile.image_cicular %}
+        {%- assign profile_image_class = "img-fluid profile-img rounded-circle" -%}
+        {% else %}
+        {%- assign profile_image_class = "img-fluid profile-img" -%}
+        {% endif %}
+
+        {% capture profile_alt %}{{ site.first_name }} {{ site.last_name }}{% endcapture %}
+        {% include figure.html
+        path=site.profile.image
+        class=profile_image_class
+        alt=profile_alt -%}
+        {% endif -%}
+        {%- if site.profile.address %}
+        <div class="address">
+          {{ site.profile.address }}
+        </div>
+        {%- endif %}
       </div>
       {%- endif %}
     </div>
-    {%- endif %}
-
-    <div class="clearfix">
-      {{ content }}
-    </div>
-
 
     {% if page.news -%}
     <!-- News -->
     {%- include news.html %}
     {%- endif %}
-    {% if page.featured_media -%}
-    <!-- News -->
-    {%- include featured_media.html %}
-    {%- endif %}
+
     {% if page.selected_papers -%}
     <!-- Selected papers -->
     {%- include selected_papers.html %}
     {%- endif %}
+
+    {% if page.featured_media -%}
+    <!-- Featured media -->
+    {%- include featured_media.html %}
+    {%- endif %}
+
     {%- if page.social %}
     <!-- Social -->
     <div class="social">
@@ -61,12 +72,12 @@ layout: default
         {% include social.html %}
       </div>
 
+      {% if site.contact_note != blank -%}
       <div class="contact-note">
         {{ site.contact_note }}
       </div>
-
+      {%- endif %}
     </div>
     {%- endif %}
   </article>
-
 </div>

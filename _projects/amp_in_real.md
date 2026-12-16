@@ -15,7 +15,7 @@ category: work
         <h4><a href="https://twitter.com/AleEscontrela/status/1509244950529118210?s=20&t=A6gMqJaCywunW8bj2h0qHw">Twitter</a></h4>
     </div>
     <div class="text-center col-4 col-sm-4 mt-4 mt-md-0">
-        <h4><a href="https://github.com/Alescontrela/AMP_for_hardware">Code</a></h4>
+        <h4><a href="https://github.com/escontra/AMP_for_hardware">Code</a></h4>
     </div>
 </div>
 

@@ -8,14 +8,17 @@ $(document).ready(function() {
     $('.navbar-nav').find('a').removeClass('waves-effect waves-light');
 });
 
-const headings = document.querySelectorAll('h2[id],h3[id]'); // 1
-const linkContent = '🔗'; // 2
-for (const heading of headings) { // 3
-    const linkIcon = document.createElement('a'); // 4
-    linkIcon.setAttribute('href', `#${heading.id}`); // 5
-    linkIcon.innerHTML = linkContent; // 6
-    heading.appendChild(document.createTextNode(' '));
-    heading.appendChild(linkIcon); // 7
+const headings = document.querySelectorAll('h2[id],h3[id]');
+for (const heading of headings) {
+    if (heading.closest('.banner-overlay, .glow-box') || heading.querySelector('.heading-anchor')) {
+        continue;
+    }
+    const linkIcon = document.createElement('a');
+    linkIcon.className = 'heading-anchor';
+    linkIcon.setAttribute('href', `#${heading.id}`);
+    linkIcon.setAttribute('aria-label', 'Link to section');
+    linkIcon.textContent = '#';
+    heading.appendChild(linkIcon);
 }
 
 
@@ -72,9 +75,11 @@ async function renderPDF(viewer, url) {
             if (annotation.subtype === 'Link' && annotation.url) {
                 const link = document.createElement('a');
                 let targetUrl = annotation.url;
-                // Rewrite broken localhost development link embedded in the CV PDF
+                // Rewrite outdated links embedded in the CV PDF
                 if (targetUrl.startsWith('http://localhost:4000/projects/daydreamer')) {
                     targetUrl = '/daydreamer/';
+                } else if (/^https?:\/\/github\.com\/alescontrela(\/|$)/i.test(targetUrl)) {
+                    targetUrl = targetUrl.replace(/^https?:\/\/github\.com\/alescontrela/i, 'https://github.com/escontra');
                 }
                 link.href = targetUrl;
                 link.target = '_blank'; // Open in a new tab
@@ -95,9 +100,10 @@ async function renderPDF(viewer, url) {
                 link.style.height = `${height}px`;
         
                 // Add a border for the rectangle
-                link.style.border = '1px solid #2698BA'; // Rectangle border
-                link.style.backgroundColor = '#2697ba26'; // Optional highlight
-                link.style.boxSizing = 'border-box'; // Include border in dimensions
+                link.style.border = '1px solid rgba(79, 70, 229, 0.65)';
+                link.style.backgroundColor = 'rgba(79, 70, 229, 0.10)';
+                link.style.borderRadius = '2px';
+                link.style.boxSizing = 'border-box';
                 link.style.zIndex = '10';
 
                 // Append the link to the current page container
@@ -240,6 +246,11 @@ function initPhotoCarousels() {
         fsBtn.setAttribute('aria-label', 'View fullscreen');
         fsBtn.innerHTML = FS_ENTER_ICON;
 
+        const counterEl = document.createElement('div');
+        counterEl.className = 'photo-carousel-counter';
+        counterEl.setAttribute('aria-live', 'polite');
+        counterEl.textContent = `1 / ${slides.length}`;
+
         const dotsWrap = document.createElement('div');
         dotsWrap.className = 'photo-carousel-dots';
         dotsWrap.setAttribute('role', 'tablist');
@@ -258,6 +269,7 @@ function initPhotoCarousels() {
         carousel.appendChild(prevBtn);
         carousel.appendChild(nextBtn);
         carousel.appendChild(fsBtn);
+        carousel.appendChild(counterEl);
         carousel.appendChild(dotsWrap);
 
         function loadSlide(idx, highPriority) {
@@ -307,6 +319,7 @@ function initPhotoCarousels() {
         function setActiveDot(idx) {
             if (idx === currentIndex) return;
             currentIndex = idx;
+            counterEl.textContent = `${idx + 1} / ${slides.length}`;
             dots.forEach((dot, i) => {
                 const active = i === idx;
                 dot.classList.toggle('is-active', active);

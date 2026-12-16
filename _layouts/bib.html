@@ -1,26 +1,44 @@
 ---
 ---
 <!-- _layouts/bib.html -->
-<div>
-    <div class="row no-gutters">
+<div class="pub-card{% if entry.for_project %} pub-card--project{% endif %}">
+    <div class="row no-gutters align-items-center">
         {%- unless entry.for_project -%}
-        <div class="col-sm-4 mx-auto my-auto">
-            <img src="{{entry.img_path}}" class="card-img" style="max-width: 100%;">
+        <div class="col-sm-4 pub-thumb-col">
+            <div class="pub-thumb">
+                <img src="{{entry.img_path}}" class="card-img" alt="{{ entry.title | escape }}" loading="lazy">
+            </div>
         </div>
         {%- endunless -%}
         {%- if entry.for_project -%}
         <div class="col-sm-12">
         {%- else -%}
         <div class="col-sm-8">
-            {%- endif -%} 
-            <div class="card-body">
+        {%- endif -%}
+            <div class="card-body pub-card-body">
                 <div id="{{entry.key}}">
                     {%- unless entry.for_project -%}
                     {% if entry.type == "thesis" -%}
                     {{reference}}
                     {%- else %}
-                    <!-- Title -->
 
+                    {%- if entry.abbr or entry.award -%}
+                    <div class="pub-meta-row">
+                        {%- if entry.abbr -%}
+                        {%- assign abbr_down = entry.abbr | downcase -%}
+                        {%- if abbr_down == "arxiv" or abbr_down == "software" or abbr_down == "medium" -%}
+                        <span class="venue-badge venue-badge--neutral">{{ entry.abbr }}</span>
+                        {%- else -%}
+                        <span class="venue-badge venue-badge--accent">{{ entry.abbr }}</span>
+                        {%- endif -%}
+                        {%- endif -%}
+                        {%- if entry.award -%}
+                        <span class="award-badge"><i class="fas fa-award" aria-hidden="true"></i> {{ entry.award }}</span>
+                        {%- endif -%}
+                    </div>
+                    {%- endif -%}
+
+                    <!-- Title -->
                     <div class="title">
                         <a href="{{entry.url}}">{{entry.title}}</a>
                     </div>
@@ -62,6 +80,11 @@
                         {%- endfor -%}
                         {%- endif -%}
 
+                        {%- assign is_others = false -%}
+                        {%- if author.last == "others" and author.first == blank -%}
+                        {%- assign is_others = true -%}
+                        {%- endif -%}
+
                         {%- if forloop.length == 1 -%}
                         {%- if author_is_self %}
                         <em>{{author.first}} {{author.last}}</em>{{special_text}}
@@ -71,7 +94,7 @@
                         {%- else -%}
                         {%- unless forloop.last -%}
                         {% if author_is_self %}
-                        <em>{{author.first}} {{author.last}}</em>{{special_text}},&nbsp; 
+                        <em>{{author.first}} {{author.last}}</em>{{special_text}},&nbsp;
                         {%- else -%}
                         {% if coauthor_url -%}
                         <a href="{{coauthor_url}}">{{author.first}} {{author.last}}</a>{{special_text}},&nbsp;
@@ -80,12 +103,14 @@
                         {%- endif -%}
                         {%- endif -%}
                         {%- else -%}
-                        {% if author_is_self -%}
+                        {%- if is_others -%}
+                        et al.
+                        {%- elsif author_is_self -%}
                         and <em>{{author.first}} {{author.last}}</em>{{special_text}}
-                        {% else -%}
+                        {%- else -%}
                         {%- if coauthor_url -%}
                         and <a href="{{coauthor_url}}">{{author.first}} {{author.last}}</a>{{special_text}}
-                        {% else -%}
+                        {%- else -%}
                         and {{author.first}} {{author.last}}{{special_text}}
                         {%- endif -%}
                         {%- endif -%}
@@ -99,15 +124,21 @@
                     {% if entry.type == "article" -%}
                     {%- capture entrytype -%}<em>{{entry.journal}}</em>{%- endcapture -%}
                     {%- elsif entry.type == "inproceedings" -%}
-                    {%- capture entrytype -%}<em>In {{entry.booktitle}}</em> {%- endcapture -%}
+                    {%- capture entrytype -%}<em>In {{entry.booktitle}}</em>{%- endcapture -%}
+                    {%- elsif entry.howpublished -%}
+                    {%- capture entrytype -%}<em>{{entry.howpublished}}</em>{%- endcapture -%}
                     {%- else -%}
                     {%- capture entrytype -%}{%- endcapture -%}
                     {%- endif -%}
                     {%- if entry.month -%}
                     {%- capture entrymonth -%}{{ " " }}{{ entry.month | capitalize }}{%- endcapture -%}
+                    {%- else -%}
+                    {%- assign entrymonth = "" -%}
                     {%- endif -%}
                     {%- if entry.year -%}
                     {%- capture entryyear -%}{{ " " }}{{entry.year}}{%- endcapture -%}
+                    {%- else -%}
+                    {%- assign entryyear = "" -%}
                     {%- endif -%}
                     {%- capture periodical -%}{{ entrytype }}{{ entrymonth }}{{ entryyear }}{%- endcapture -%}
                     <div class="periodical">
@@ -115,72 +146,61 @@
                     </div>
                     {%- endif %}
 
-                    {% if entry.award -%}
-                    <div class="award">
-                        <b>{{entry.award}}</b>
-                    </div>
-                    {%- endif %}
-
                     <!-- Links/Buttons -->
                     <div class="links">
                         {%- if entry.abstract %}
-                        <a class="abstract btn btn-sm z-depth-0" role="button">Abs</a>
+                        <a class="abstract btn btn-sm z-depth-0" role="button"><i class="far fa-file-alt" aria-hidden="true"></i> Abstract</a>
                         {%- endif %}
                         {%- if entry.arxiv %}
-                        <a href="http://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0"
-                            role="button">arXiv</a>
-                        {%- endif %}
-                        {%- unless entry.for_project -%}
-                        {%- if entry.bibtex_show %}
-                        <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a>
-                        {%- endif %}
-                        {%- endunless -%}
-                        {%- if entry.html %}
-                        <a href="{{ entry.html }}" class="btn btn-sm z-depth-0" role="button">HTML</a>
+                        <a href="http://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button"><i class="ai ai-arxiv" aria-hidden="true"></i> arXiv</a>
                         {%- endif %}
                         {%- unless entry.for_project -%}
                         {%- if entry.pdf %}
                         {% if entry.pdf contains '://' -%}
-                        <a href="{{ entry.pdf }}" class="btn btn-sm z-depth-0" role="button">PDF</a>
+                        <a href="{{ entry.pdf }}" class="btn btn-sm z-depth-0" role="button"><i class="far fa-file-pdf" aria-hidden="true"></i> PDF</a>
                         {%- else -%}
-                        <a href="{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}" class="btn btn-sm z-depth-0"
-                            role="button">PDF</a>
+                        <a href="{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}" class="btn btn-sm z-depth-0" role="button"><i class="far fa-file-pdf" aria-hidden="true"></i> PDF</a>
                         {%- endif %}
                         {%- endif %}
                         {%- endunless -%}
+                        {%- unless entry.for_project -%}
+                        {%- if entry.website %}
+                        <a href="{{ entry.website }}" class="btn btn-sm z-depth-0" role="button"><i class="fas fa-globe" aria-hidden="true"></i> Website</a>
+                        {%- endif %}
+                        {%- endunless -%}
+                        {%- if entry.code %}
+                        <a href="{{ entry.code }}" class="btn btn-sm z-depth-0" role="button"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+                        {%- endif %}
+                        {%- if entry.html %}
+                        <a href="{{ entry.html }}" class="btn btn-sm z-depth-0" role="button"><i class="fas fa-external-link-alt" aria-hidden="true"></i> HTML</a>
+                        {%- endif %}
                         {%- if entry.supp %}
                         {% if entry.supp contains '://' -%}
-                        <a href="{{ entry.supp }}" class="btn btn-sm z-depth-0" role="button">Supp</a>
+                        <a href="{{ entry.supp }}" class="btn btn-sm z-depth-0" role="button"><i class="fas fa-paperclip" aria-hidden="true"></i> Supp</a>
                         {%- else -%}
-                        <a href="{{ entry.supp | prepend: '/assets/pdf/' | relative_url }}" class="btn btn-sm z-depth-0"
-                            role="button">Supp</a>
+                        <a href="{{ entry.supp | prepend: '/assets/pdf/' | relative_url }}" class="btn btn-sm z-depth-0" role="button"><i class="fas fa-paperclip" aria-hidden="true"></i> Supp</a>
                         {%- endif %}
                         {%- endif %}
                         {%- if entry.blog %}
-                        <a href="{{ entry.blog }}" class="btn btn-sm z-depth-0" role="button">Blog</a>
-                        {%- endif %}
-                        {%- if entry.code %}
-                        <a href="{{ entry.code }}" class="btn btn-sm z-depth-0" role="button">Code</a>
+                        <a href="{{ entry.blog }}" class="btn btn-sm z-depth-0" role="button"><i class="fas fa-pen-nib" aria-hidden="true"></i> Blog</a>
                         {%- endif %}
                         {%- if entry.poster %}
                         {% if entry.poster contains '://' -%}
-                        <a href="{{ entry.poster }}" class="btn btn-sm z-depth-0" role="button">Poster</a>
+                        <a href="{{ entry.poster }}" class="btn btn-sm z-depth-0" role="button"><i class="far fa-image" aria-hidden="true"></i> Poster</a>
                         {%- else -%}
-                        <a href="{{ entry.poster | prepend: '/assets/pdf/' | relative_url }}"
-                            class="btn btn-sm z-depth-0" role="button">Poster</a>
+                        <a href="{{ entry.poster | prepend: '/assets/pdf/' | relative_url }}" class="btn btn-sm z-depth-0" role="button"><i class="far fa-image" aria-hidden="true"></i> Poster</a>
                         {%- endif %}
                         {%- endif %}
                         {%- if entry.slides %}
                         {% if entry.slides contains '://' -%}
-                        <a href="{{ entry.slides }}" class="btn btn-sm z-depth-0" role="button">Slides</a>
+                        <a href="{{ entry.slides }}" class="btn btn-sm z-depth-0" role="button"><i class="fas fa-desktop" aria-hidden="true"></i> Slides</a>
                         {%- else -%}
-                        <a href="{{ entry.slides | prepend: '/assets/pdf/' | relative_url }}"
-                            class="btn btn-sm z-depth-0" role="button">Slides</a>
+                        <a href="{{ entry.slides | prepend: '/assets/pdf/' | relative_url }}" class="btn btn-sm z-depth-0" role="button"><i class="fas fa-desktop" aria-hidden="true"></i> Slides</a>
                         {%- endif %}
                         {%- endif %}
                         {%- unless entry.for_project -%}
-                        {%- if entry.website %}
-                        <a href="{{ entry.website }}" class="btn btn-sm z-depth-0" role="button">Website</a>
+                        {%- if entry.bibtex_show %}
+                        <a class="bibtex btn btn-sm z-depth-0" role="button"><i class="fas fa-quote-right" aria-hidden="true"></i> Bib</a>
                         {%- endif %}
                         {%- endunless -%}
                     </div>
@@ -195,7 +215,7 @@
 
                     {% if entry.bibtex_show -%}
                     {%- if entry.for_project -%}
-                    <!-- Hidden bibtex block -->
+                    <!-- Visible bibtex block -->
                     <div class="bibtex">
                         {% highlight bibtex %}{{ entry.bibtex | hideCustomBibtex }}{% endhighlight %}
                     </div>

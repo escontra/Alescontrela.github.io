@@ -48,7 +48,7 @@ navbar_fixed: false
 footer_fixed: false
 
 # Dimensions
-max_width: 800px
+max_width: 860px
 
 # TODO: add layout settings (single page vs. multi-page)
 
@@ -64,7 +64,7 @@ og_image: # The site-wide (default for all links) Open Graph preview image
 # Social integration
 # -----------------------------------------------------------------------------
 
-github_username: alescontrela 
+github_username: escontra
 gitlab_username: # your GitLab user name
 twitter_username: alescontrela 
 linkedin_username: # your LinkedIn user name

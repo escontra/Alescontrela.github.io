@@ -49,10 +49,9 @@ show_title: false
     </div>
   </div>
   {%- else -%}
-  <div class="container">
+  <div class="project-list">
     {%- for project in sorted_projects -%}
       {% include projects.html %}
-      <br>
     {%- endfor %}
   </div>
   {%- endif -%}

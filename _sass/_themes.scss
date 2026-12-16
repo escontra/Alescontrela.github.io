@@ -1,36 +1,47 @@
 /*******************************************************************************
  * Themes
  ******************************************************************************/
- 
+
 :root {
+  color-scheme: light;
   --global-bg-color: #{$white-color};
+  --global-surface-color: #{$slate-50};
+  --global-surface-hover: #{$grey-color-bluish};
   --global-code-bg-color: #{$code-bg-color-light};
-  --global-navbar-color: #{$grey-color-bluish};
+  --global-navbar-color: #{$white-color};
+  --global-navbar-bg: rgba(255, 255, 255, 0.82);
   --global-text-color: #{$black-color};
-  --global-text-color-light: #{$grey-color};
-  --global-theme-color: #{$cyan-color};
-  --global-hover-color: #{$cyan-color};
-  --global-footer-bg-color: #{$grey-color-dark};
-  --global-footer-text-color: #{$grey-color-light};
-  --global-footer-link-color: #{$white-color};
-  --global-distill-app-color: #{$grey-color};
-  --global-divider-color: #{$grey-low-opacity};
+  --global-text-color-secondary: #{$slate-700};
+  --global-text-color-light: #{$slate-500};
+  --global-theme-color: #{$indigo-color};
+  --global-hover-color: #{$indigo-color-hover};
+  --global-theme-soft: rgba(79, 70, 229, 0.08);
+  --global-theme-border: rgba(79, 70, 229, 0.24);
+  --global-award-bg: rgba(217, 119, 6, 0.10);
+  --global-award-color: #b45309;
+  --global-award-border: rgba(217, 119, 6, 0.28);
+  --global-footer-bg-color: #{$slate-50};
+  --global-footer-text-color: #{$slate-500};
+  --global-footer-link-color: #{$slate-700};
+  --global-distill-app-color: #{$slate-500};
+  --global-divider-color: rgba(17, 24, 39, 0.10);
+  --global-border-color: rgba(17, 24, 39, 0.10);
   --global-card-bg-color: #{$white-color};
-  --global-pdf-color: #{$grey-color-light};
+  --global-pdf-color: rgba(17, 24, 39, 0.12);
+  --global-shadow-sm: 0 1px 3px rgba(17, 24, 39, 0.05);
+  --global-shadow-md: 0 8px 24px rgba(17, 24, 39, 0.08);
 
   .fa-sun {
-    display : none;
+    display: none;
   }
   .fa-moon {
-    padding-left: 10px;
-    padding-top: 12px;
-    display : block;
+    display: inline-block;
   }
 
   .carousel-control-next,
   .carousel-control-prev,
   .carousel-indicators {
-      filter: invert(100%);
+    filter: invert(100%);
   }
 
   .flickity-prev-next-button {
@@ -39,39 +50,48 @@
   .flickity-page-dots {
     filter: invert(0%);
   }
-
-
 }
 
 html[data-theme='dark'] {
-  --global-bg-color: #{$grey-color-dark};
+  color-scheme: dark;
+  --global-bg-color: #{$slate-950};
+  --global-surface-color: #{$slate-850};
+  --global-surface-hover: #{$slate-800};
   --global-code-bg-color: #{$code-bg-color-dark};
-  --global-navbar-color: #{$grey-color-dark};
-  --global-text-color: #{$grey-color-light};
-  --global-text-color-light: #{$grey-color-light};
-  --global-theme-color: #{$cyan-color};
-  --global-hover-color: #{$cyan-color};
-  --global-footer-bg-color: #{$grey-color-light};
-  --global-footer-text-color: #{$grey-color-dark};
-  --global-footer-link-color: #{$black-color};
-  --global-distill-app-color: #{$grey-color-light};
-  --global-divider-color: #{$grey-color-light};
-  --global-card-bg-color: #{$grey-900};
-  --global-pdf-color: #{$cyan-color};
+  --global-navbar-color: #{$slate-900};
+  --global-navbar-bg: rgba(17, 18, 21, 0.82);
+  --global-text-color: #{$slate-100};
+  --global-text-color-secondary: #{$slate-300};
+  --global-text-color-light: #{$slate-400};
+  --global-theme-color: #{$indigo-color-dark};
+  --global-hover-color: #{$indigo-color-dark-hover};
+  --global-theme-soft: rgba(129, 140, 248, 0.14);
+  --global-theme-border: rgba(129, 140, 248, 0.32);
+  --global-award-bg: rgba(251, 191, 36, 0.12);
+  --global-award-color: #fbbf24;
+  --global-award-border: rgba(251, 191, 36, 0.28);
+  --global-footer-bg-color: #{$slate-900};
+  --global-footer-text-color: #{$slate-400};
+  --global-footer-link-color: #{$slate-100};
+  --global-distill-app-color: #{$slate-400};
+  --global-divider-color: rgba(255, 255, 255, 0.10);
+  --global-border-color: rgba(255, 255, 255, 0.10);
+  --global-card-bg-color: #{$slate-900};
+  --global-pdf-color: rgba(255, 255, 255, 0.14);
+  --global-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.30);
+  --global-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42);
 
   .fa-sun {
-    padding-left: 10px;
-    padding-top: 12px;
-    display : block;
+    display: inline-block;
   }
   .fa-moon {
-    display : none;
+    display: none;
   }
 
   .carousel-control-next,
   .carousel-control-prev,
   .carousel-indicators {
-      filter: invert(0%);
+    filter: invert(0%);
   }
 
   .flickity-prev-next-button {
@@ -80,5 +100,4 @@ html[data-theme='dark'] {
   .flickity-page-dots {
     filter: invert(100%);
   }
-
 }

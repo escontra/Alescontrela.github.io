@@ -1,40 +1,36 @@
 <!-- _includes/projects.html -->
-<div>
-  {% if project.redirect -%}
-  <a href="{{ project.redirect }}">
-    {%- else -%}
-    <a href="{{ project.url | relative_url }}">
-      {%- endif %}
-      <!-- <div class="card hoverable"> -->
-        <div class="row justify-content-md-center">
-        {%- if project.img %}
-        <div class="col-sm-4 mx-auto my-auto" style="padding-left: 0px !important; padding-right: 0px !important;">
-          <img src="{{ project.img | relative_url }}" class="card-img" style="height: 100% !important; max-width: 100%;">
-
-        </div>
-        {%- endif %}
-        <div class="col-sm-8" style="padding-left: 0px !important; padding-right: 0px !important;">
-        <div class="card-body">
-          <h2 class="card-title">{{ project.title }}</h2>
-          <p class="card-text">{{ project.description }}</p>
-          <div class="row">
-            {%- if project.github -%}
-            <div class="github-icon">
-              <div class="icon" data-toggle="tooltip" title="Code Repository">
-                <a href="{{ project.github }}"><i class="fab fa-github gh-icon"></i></a>
-              </div>
-              {%- if project.github_stars -%}
-              <span class="stars" data-toggle="tooltip" title="GitHub Stars">
-                <i class="fas fa-star"></i>
-                <span id="{{ project.github_stars }}-stars"></span>
-              </span>
-              {%- endif %}
-            </div>
+{%- if project.redirect -%}
+  {%- assign project_href = project.redirect -%}
+{%- else -%}
+  {%- assign project_href = project.url | relative_url -%}
+{%- endif -%}
+<article class="project-card position-relative">
+  <div class="row no-gutters align-items-center">
+    {%- if project.img %}
+    <div class="col-sm-4 project-thumb-col">
+      <div class="project-thumb">
+        <img src="{{ project.img | relative_url }}" class="card-img" alt="{{ project.title | escape }}" loading="lazy">
+      </div>
+    </div>
+    {%- endif %}
+    <div class="{% if project.img %}col-sm-8{% else %}col-12{% endif %}">
+      <div class="card-body project-card-body">
+        <h2 class="card-title">
+          <a href="{{ project_href }}" class="stretched-link project-title-link">{{ project.title }}</a>
+        </h2>
+        <p class="card-text">{{ project.description }}</p>
+        <div class="project-card-footer">
+          <span class="project-read-more">Explore project &rarr;</span>
+          {%- if project.github -%}
+          <a href="{{ project.github }}" class="project-gh-pill" target="_blank" rel="noopener noreferrer" title="Code Repository">
+            <i class="fab fa-github" aria-hidden="true"></i> Code
+            {%- if project.github_stars -%}
+            <span class="stars"><i class="fas fa-star"></i> <span id="{{ project.github_stars }}-stars"></span></span>
             {%- endif %}
-          </div>
+          </a>
+          {%- endif %}
         </div>
-        </div>
-        </div>
-      <!-- </div> -->
-    </a>
-</div>
+      </div>
+    </div>
+  </div>
+</article>
