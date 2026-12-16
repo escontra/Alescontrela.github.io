@@ -2,6 +2,8 @@
 layout: page
 permalink: /cv/
 title: cv
+og_title: CV
+description: Curriculum vitae of Alejandro Escontrela, Senior Research Scientist at Google DeepMind.
 nav: true
 nav_order: 4
 cv_pdf: aescontrela_cv.pdf

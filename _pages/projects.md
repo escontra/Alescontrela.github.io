@@ -1,8 +1,9 @@
 ---
 layout: page
 title: projects
+og_title: Projects
 permalink: /projects/
-description: 
+description: Research projects in robotics, reinforcement learning, and world models by Alejandro Escontrela.
 nav: true
 nav_order: 1
 display_categories: [work, fun]

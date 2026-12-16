@@ -3,10 +3,11 @@ layout: page
 title: "Barkour: Benchmarking animal-level agility with quadruped robots"
 description: We introduce the Barkour agility benchmark for quadruped robots, along with a Transformer-based generalist locomotion policy
 img: assets/gif/alphapet_jump.gif
-redirect: https://ai.googleblog.com/2023/05/barkour-benchmarking-animal-level.html
+og_image: /assets/img/og/barkour.jpg
+redirect: https://research.google/blog/barkour-benchmarking-animal-level-agility-with-quadruped-robots/
 importance: 2
 category: work
 sitemap: false
 ---
 
-Redirecting to [Barkour: Benchmarking animal-level agility with quadruped robots](https://ai.googleblog.com/2023/05/barkour-benchmarking-animal-level.html)...
+Redirecting to [Barkour: Benchmarking animal-level agility with quadruped robots](https://research.google/blog/barkour-benchmarking-animal-level-agility-with-quadruped-robots/)...

@@ -1,6 +1,7 @@
 ---
 layout: page
 title: photo
+og_title: Photography
 permalink: /photography/
 description: Photography and timelapses by Alejandro Escontrela.
 og_image: https://customer-6oi7pn4r8flcv44j.cloudflarestream.com/03ead00ff2152e3e8ca365fcd75752dc/thumbnails/thumbnail.jpg?time=5s&width=1200

@@ -2,7 +2,8 @@
 layout: page
 permalink: /publications/
 title: publications
-description: 
+og_title: Publications
+description: Research publications by Alejandro Escontrela in robotics, reinforcement learning, and AI.
 years: [2018, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
 nav: true
 nav_order: 2

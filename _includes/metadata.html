@@ -36,8 +36,9 @@
 
 {%- if site.serve_og_meta %}
     {%- assign og_page_title = title -%}
-    {%- if page.title != "blank" and page.title != blank and page.url != "/" -%}
-        {%- capture og_page_title -%}{{ page.title }} | {{ title }}{%- endcapture -%}
+    {%- assign og_title_base = page.og_title | default: page.title -%}
+    {%- if og_title_base != "blank" and og_title_base != blank and page.url != "/" -%}
+        {%- capture og_page_title -%}{{ og_title_base }} | {{ title }}{%- endcapture -%}
     {%- endif -%}
     {%- assign og_page_desc = site.description | strip -%}
     {%- if page.description != blank -%}
