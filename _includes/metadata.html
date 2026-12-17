@@ -86,8 +86,8 @@
 {%- if site.serve_schema_org %}
 
     <!-- Schema.org -->
-    {%- comment -%} Social links generator for "sameAs schema" {%- endcomment %}
-    {% assign sameaslinks = "" | split: "," %}
+    {%- comment -%} Social links generator for "sameAs" schema {%- endcomment %}
+    {%- assign sameaslinks = "" | split: "," -%}
     {%- if site.orcid_id -%}
         {%- capture link -%}https://orcid.org/{{ site.orcid_id }}{%- endcapture -%}
         {%- assign sameaslinks = sameaslinks | push: link -%}
@@ -101,7 +101,7 @@
         {%- assign sameaslinks = sameaslinks | push: link -%}
     {%- endif -%}
     {%- if site.research_gate_profile -%}
-        {%- capture link -%}https://www.researchgate.net/profile/{{site.research_gate_profile}}{%- endcapture -%}
+        {%- capture link -%}https://www.researchgate.net/profile/{{ site.research_gate_profile }}/{%- endcapture -%}
         {%- assign sameaslinks = sameaslinks | push: link -%}
     {%- endif -%}
     {%- if site.github_username -%}
@@ -113,7 +113,7 @@
         {%- assign sameaslinks = sameaslinks | push: link -%}
     {%- endif -%}
     {%- if site.twitter_username -%}
-        {%- capture link -%}https://twitter.com/{{ site.twitter_username }}{%- endcapture -%}
+        {%- capture link -%}https://x.com/{{ site.twitter_username }}{%- endcapture -%}
         {%- assign sameaslinks = sameaslinks | push: link -%}
     {%- endif -%}
     {%- if site.medium_username -%}
@@ -125,12 +125,10 @@
         {%- assign sameaslinks = sameaslinks | push: link -%}
     {%- endif -%}
     {%- if site.blogger_url -%}
-        {%- capture link -%}{{ site.blogger_url }}{%- endcapture -%}
-        {%- assign sameaslinks = sameaslinks | push: link -%}
+        {%- assign sameaslinks = sameaslinks | push: site.blogger_url -%}
     {%- endif -%}
     {%- if site.work_url -%}
-        {%- capture link -%}{{ site.work_url }}{%- endcapture -%}
-        {%- assign sameaslinks = sameaslinks | push: link -%}
+        {%- assign sameaslinks = sameaslinks | push: site.work_url -%}
     {%- endif -%}
     {%- if site.wikidata_id -%}
         {%- capture link -%}https://www.wikidata.org/wiki/{{ site.wikidata_id }}{%- endcapture -%}
@@ -149,33 +147,80 @@
         {%- assign sameaslinks = sameaslinks | push: link -%}
     {%- endif -%}
     {%- if site.dblp_url -%}
-        {%- capture link -%}{{ site.dblp_url }}{%- endcapture -%}
-        {%- assign sameaslinks = sameaslinks | push: link -%}
+        {%- assign sameaslinks = sameaslinks | push: site.dblp_url -%}
     {%- endif -%}
     {%- if site.stackoverflow_id -%}
         {%- capture link -%}https://stackoverflow.com/users/{{ site.stackoverflow_id }}{%- endcapture -%}
         {%- assign sameaslinks = sameaslinks | push: link -%}
     {%- endif -%}
-    {%- if sameaslinks != blank -%}
-        {%- assign sameaslinks = sameaslinks | split: "" -%}
+
+    {%- capture person_name -%}{{ site.first_name }}{% if site.middle_name != blank %} {{ site.middle_name }}{% endif %} {{ site.last_name }}{%- endcapture -%}
+    {%- assign person_name = person_name | strip -%}
+    {%- assign site_root_url = site.url | append: site.baseurl | append: '/' -%}
+    {%- assign canonical_page_url = page.url | prepend: site.baseurl | prepend: site.url | remove_first: 'index.html' -%}
+    {%- assign schema_desc = site.description | strip -%}
+    {%- if page.description != blank -%}
+        {%- assign schema_desc = page.description | strip -%}
+    {%- endif -%}
+    {%- assign schema_headline = page.og_title | default: page.title | default: site.title | strip -%}
+    {%- if page.url == '/' -%}
+        {%- assign schema_headline = person_name -%}
     {%- endif -%}
 
     <script type="application/ld+json">
       {
-        "author":
-        {
-          "@type": "Person",
-          "name": "{{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}"
-        },
-        "url": "{{ page.url | prepend: site.baseurl | prepend: site.url }}",
-        "@type": "WebSite",
-        "description": "{%- if page.description -%}{{ page.description }}{%- else if site.description -%}{{ site.description }}{%- endif -%}",
-        "headline": "{%- if page.title -%}{{ page.title }}{%- else -%}{{ site.title }}{%- endif -%}",
-        {% if sameaslinks != blank -%}
-        "sameAs": {{ sameaslinks }}, 
-        {%- endif %}
-        "name": "{{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}",
-        "@context": "https://schema.org"
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": {{ site_root_url | append: "#person" | jsonify }},
+            "name": {{ person_name | jsonify }},
+            "url": {{ site_root_url | jsonify }},
+            {%- if site.profile.image %}
+            "image": {{ site.profile.image | jsonify }},
+            {%- endif %}
+            "jobTitle": "Senior Research Scientist",
+            "worksFor": {
+              "@type": "Organization",
+              "name": "Google DeepMind",
+              "url": "https://deepmind.google/"
+            },
+            "alumniOf": [
+              {
+                "@type": "CollegeOrUniversity",
+                "name": "University of California, Berkeley"
+              },
+              {
+                "@type": "CollegeOrUniversity",
+                "name": "Georgia Institute of Technology"
+              }
+            ]{% if sameaslinks.size > 0 %},
+            "sameAs": {{ sameaslinks | jsonify }}{% endif %}
+          },
+          {
+            "@type": "WebSite",
+            "@id": {{ site_root_url | append: "#website" | jsonify }},
+            "url": {{ site_root_url | jsonify }},
+            "name": {{ person_name | jsonify }},
+            "description": {{ site.description | strip | jsonify }},
+            "publisher": {
+              "@id": {{ site_root_url | append: "#person" | jsonify }}
+            }
+          },
+          {
+            "@type": "WebPage",
+            "@id": {{ canonical_page_url | append: "#webpage" | jsonify }},
+            "url": {{ canonical_page_url | jsonify }},
+            "name": {{ schema_headline | jsonify }},
+            "description": {{ schema_desc | jsonify }},
+            "isPartOf": {
+              "@id": {{ site_root_url | append: "#website" | jsonify }}
+            },
+            "about": {
+              "@id": {{ site_root_url | append: "#person" | jsonify }}
+            }
+          }
+        ]
       }
     </script>
 {%- endif %}

@@ -13,7 +13,7 @@ footer_text:
 keywords: AI, robotics, ML, artificial, intelligence, reinforcement, learning  # add your own keywords or leave empty
 
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
-icon: uc_logo.png
+icon: favicon.svg
 # icon: ⚛️  # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
 url: https://escontrela.me # the base hostname & protocol for your site
@@ -57,7 +57,7 @@ max_width: 860px
 # -----------------------------------------------------------------------------
 # Display links to the page with a preview object on social media.
 serve_og_meta: true # Include Open Graph meta tags in the HTML head
-serve_schema_org: false # Include Schema.org in the HTML head
+serve_schema_org: true # Include Schema.org in the HTML head
 og_image: https://imagedelivery.net/3j6TRSJdJ6zKbW2C_AD0hA/a4596165-6f70-4b50-79af-51d30197de00/public # The site-wide (default for all links) Open Graph preview image
 
 # -----------------------------------------------------------------------------

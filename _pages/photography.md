@@ -18,7 +18,7 @@ show_title: false
 
 <div class="photo-video-frame">
   <div class="embed-responsive embed-responsive-16by9">
-    <video class="embed-responsive-item" id="sf-downtown-timelapse" controls></video>
+    <video class="embed-responsive-item" id="sf-downtown-timelapse" controls playsinline poster="https://customer-6oi7pn4r8flcv44j.cloudflarestream.com/03ead00ff2152e3e8ca365fcd75752dc/thumbnails/thumbnail.jpg?time=5s&width=1200"></video>
   </div>
 </div>
 
@@ -95,7 +95,7 @@ show_title: false
   <div class="col-lg-8 col-md-8 col-sm-12 mx-auto">
     <div class="photo-video-frame">
       <div class="embed-responsive embed-responsive-5by7">
-        <video class="embed-responsive-item" id="tsuchinshan-atlas" controls></video>
+        <video class="embed-responsive-item" id="tsuchinshan-atlas" controls playsinline poster="https://customer-6oi7pn4r8flcv44j.cloudflarestream.com/363e9bc48a8d7845c4e4c4718a84e6bc/thumbnails/thumbnail.jpg?time=1s&width=1200"></video>
       </div>
     </div>
   </div>
@@ -117,7 +117,7 @@ show_title: false
 
 <div class="photo-video-frame">
   <div class="embed-responsive embed-responsive-3by2">
-    <video class="embed-responsive-item" id="milky-way-point-arena" controls></video>
+    <video class="embed-responsive-item" id="milky-way-point-arena" controls playsinline poster="https://customer-6oi7pn4r8flcv44j.cloudflarestream.com/e9a2902833dbb704963d3c8a3e8c0621/thumbnails/thumbnail.jpg?time=5s&width=1200"></video>
   </div>
 </div>
 
